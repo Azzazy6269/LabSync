@@ -28,7 +28,7 @@ export interface ApiErrorResponse {
 }
 
 export interface SignInData {
-  accessToken: string;
+  token: string;
   refreshToken: string;
   user: User;
 }

@@ -80,9 +80,9 @@ export const useSignIn = () => {
     mutationFn: (payload: SignInInput) => authApi.signIn(payload),
 
     onSuccess: (res) => {
-      const { user, accessToken, refreshToken } = res.session;
+      const { user, token, refreshToken } = res.session;
 
-      setTokens(accessToken, refreshToken);
+      setTokens(token, refreshToken);
 
       queryClient.setQueryData(authKeys.profile(), user);
     },

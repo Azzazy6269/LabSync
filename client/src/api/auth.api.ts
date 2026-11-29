@@ -36,12 +36,14 @@ export const authApi = {
   signIn: async (payload: SignInInput): Promise<{ message: string; session: SignInData }> => {
     const { data } = await api.post<ApiResponse<SignInData>>('/auth/signIn', payload);
 
-    const { accessToken, refreshToken, user } = data.data;
+    const { token, refreshToken, user } = data.data;
 
+    //console.log("accessToken:",token)
+    //console.log("refreshToken:",refreshToken)
     return {
       message: data.message,
       session: {
-        accessToken,
+        token,
         refreshToken,
         user,
       },
