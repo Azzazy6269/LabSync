@@ -1,7 +1,8 @@
 import { ClipboardCheck, FlaskConical, Users, type LucideIcon } from 'lucide-react';
 import { APP_NAME } from '@/constants/auth.constants';
 import { BrandLogo } from './BrandLogo';
-import { PlateIllustration } from './PlateIllustration';
+import { LabIllustration } from './LabIllustration'
+
 
 const HIGHLIGHTS: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -39,7 +40,7 @@ export function AuthBrandPanel() {
             </p>
           </div>
 
-          <PlateIllustration className="max-w-lg" />
+          <LabIllustration className="mx-auto max-w-md" />
 
           <ul className="max-w-md space-y-5">
             {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
