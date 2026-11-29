@@ -1,4 +1,6 @@
 const Joi = require('joi');
+const passwordRule = require('./passwordRule');
+
 
 const signUpBody = Joi.object({
     fullName: Joi.string()
@@ -23,12 +25,9 @@ const signUpBody = Joi.object({
             'any.required': 'Email is required'
         }),
 
-    password: Joi.string()
-        .min(8)
-        .max(100)
+    password: passwordRule
         .required()
         .messages({
-            'string.min': 'Password must be at least 8 characters long',
             'string.empty': 'Password is required',
             'any.required': 'Password is required'
         }),

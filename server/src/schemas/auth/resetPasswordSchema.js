@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const passwordRule = require('./passwordRule');
 
 const resetPasswordSchema = {
     body: Joi.object({
@@ -24,12 +25,9 @@ const resetPasswordSchema = {
                 'any.required': 'OTP is required'
             }),
 
-        newPassword: Joi.string()
-            .min(8)
-            .max(100)
+        newPassword: passwordRule
             .required()
             .messages({
-                'string.min': 'Password must be at least 8 characters long',
                 'string.empty': 'New password is required',
                 'any.required': 'New password is required'
             }),

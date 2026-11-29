@@ -6,6 +6,16 @@ const otpRegex = /^[0-9]{6}$/;
 
 export const userRoleSchema = z.enum(['RESEARCHER', 'ADMIN', 'SUPERVISOR','MEMBER']);
 
+const passwordSchema = z
+  .string()
+  .min(8, 'Password must be at least 8 characters long')
+  .max(100, 'Password must not exceed 100 characters')
+  .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
+  .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
+  .regex(/\d/, 'Password must contain at least one number')
+  .regex(/[\W_]/, 'Password must contain at least one symbol');
+
+
 // 1. Sign Up Schema
 export const signUpSchema = z
   .object({
@@ -19,10 +29,7 @@ export const signUpSchema = z
       .trim()
       .toLowerCase()
       .email('Please provide a valid email address'),
-    password: z
-      .string()
-      .min(8, 'Password must be at least 8 characters long')
-      .max(100, 'Password must not exceed 100 characters'),
+    password: passwordSchema,
     repeatPassword: z.string().min(1, 'Please confirm your password'),
     phone: z
       .string()
@@ -46,6 +53,8 @@ export const signUpSchema = z
     message: 'Passwords do not match',
     path: ['repeatPassword'],
   });
+
+
 
 // 2. Sign In Schema
 export const signInSchema = z.object({
@@ -100,10 +109,7 @@ export const resetPasswordSchema = z
       .string()
       .trim()
       .regex(otpRegex, 'OTP must be 6 digits'),
-    newPassword: z
-      .string()
-      .min(8, 'Password must be at least 8 characters long')
-      .max(100),
+    newPassword: passwordSchema,
     repeatNewPassword: z.string().min(1, 'Please confirm your new password'),
   })
   .refine((data) => data.newPassword === data.repeatNewPassword, {
@@ -115,10 +121,7 @@ export const resetPasswordSchema = z
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, 'Current password is required'),
-    newPassword: z
-      .string()
-      .min(8, 'New password must be at least 8 characters long')
-      .max(100),
+    newPassword: passwordSchema,
     repeatNewPassword: z.string().min(1, 'Please confirm your new password'),
   })
   .refine((data) => data.newPassword !== data.currentPassword, {

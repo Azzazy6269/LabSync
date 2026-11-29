@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const passwordRule = require('./passwordRule');
 
 const changePasswordSchema = {
     body: Joi.object({
@@ -9,13 +10,10 @@ const changePasswordSchema = {
                 'any.required': 'Current password is required'
             }),
 
-        newPassword: Joi.string()
-            .min(8)
-            .max(100)
+        newPassword: passwordRule
             .invalid(Joi.ref('currentPassword'))
             .required()
             .messages({
-                'string.min': 'New password must be at least 8 characters long',
                 'any.invalid': 'New password must be different from current password',
                 'string.empty': 'New password is required',
                 'any.required': 'New password is required'
