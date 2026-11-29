@@ -19,6 +19,7 @@ export const AppRouter = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/**Authentication Routes */}
         <Route element={<PublicOnlyRoute />}>
           <Route element={<AuthLayout />}>
             <Route path={ROUTES.LOGIN} element={<SignInPage />} />
@@ -36,6 +37,7 @@ export const AppRouter = () => {
           <Route path={ROUTES.DASHBOARD} element={<div>Dashboard Page</div>} />
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
 
+      {/**Researcher Routes */}    
           <Route element={<RoleGuard allowedRoles={['RESEARCHER']} />}>
             <Route
               path={ROUTES.RESEARCHER_PROJECTS}
@@ -43,20 +45,32 @@ export const AppRouter = () => {
             />
           </Route>
 
-          <Route element={<RoleGuard allowedRoles={['SUPERVISOR', 'ADMIN']} />}>
+      {/**Supervisor Routes */}
+          <Route element={<RoleGuard allowedRoles={['SUPERVISOR']} />}>
             <Route
               path={ROUTES.SUPERVISOR_REVIEWS}
               element={<div>Supervisor Reviews</div>}
             />
           </Route>
 
+      {/**Admin Routes */}       
           <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
             <Route
               path={ROUTES.ADMIN_USERS}
               element={<div>Admin Users Management</div>}
             />
           </Route>
+
+          {/**Member Routes */}       
+          <Route element={<RoleGuard allowedRoles={['MEMBER']} />}>
+            <Route
+              path={ROUTES.LabSync_AI}
+              element={<div>Admin Users Management</div>}
+            />
+          </Route>
+          
         </Route>
+
 
         <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
         <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />

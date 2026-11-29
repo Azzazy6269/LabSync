@@ -1,0 +1,97 @@
+import {
+  ClipboardCheck,
+  FlaskConical,
+  LayoutDashboard,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+import { ROUTES } from '@/routes/paths';
+import type { UserRole } from '@/types/auth.types';
+
+export interface NavItem {
+  id: string;
+  label: string;
+  /** Use when the same page has a different name for a specific role. */
+  roleLabels?: Partial<Record<UserRole, string>>;
+  to: string;
+  icon: LucideIcon;
+  /** Keep in sync with the <RoleGuard allowedRoles> of the same route in AppRouter. */
+  roles: UserRole[];
+}
+
+export interface NavSection {
+  id: string;
+  label: string;
+  items: NavItem[];
+}
+
+export const ALL_ROLES: UserRole[] = ['RESEARCHER', 'SUPERVISOR', 'ADMIN', 'MEMBER'];
+
+/**
+ * One place to add or remove sidebar pages.
+ * A page shows up only for the roles listed in `roles`; empty sections are hidden.
+ */
+export const NAV_SECTIONS: NavSection[] = [
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [
+      {
+        id: 'dashboard',
+        label: 'Dashboard',
+        roleLabels: { ADMIN: 'Overview' },
+        to: ROUTES.DASHBOARD,
+        icon: LayoutDashboard,
+        roles: ALL_ROLES,
+      },
+      {
+        id: 'projects',
+        label: 'My projects',
+        to: ROUTES.RESEARCHER_PROJECTS,
+        icon: FlaskConical,
+        roles: ['RESEARCHER'],
+      },
+    ],
+  },
+  {
+    id: 'review',
+    label: 'Review',
+    items: [
+      {
+        id: 'reviews',
+        label: 'Review queue',
+        roleLabels: { ADMIN: 'All reviews' },
+        to: ROUTES.SUPERVISOR_REVIEWS,
+        icon: ClipboardCheck,
+        roles: ['SUPERVISOR', 'ADMIN'],
+      },
+    ],
+  },
+  {
+    id: 'administration',
+    label: 'Administration',
+    items: [
+      {
+        id: 'users',
+        label: 'Users',
+        to: ROUTES.ADMIN_USERS,
+        icon: Users,
+        roles: ['ADMIN'],
+      },
+    ],
+  },
+  {
+    id: 'account',
+    label: 'Account',
+    items: [
+      {
+        id: 'profile',
+        label: 'Profile',
+        to: ROUTES.PROFILE,
+        icon: UserRound,
+        roles: ALL_ROLES,
+      },
+    ],
+  },
+];
