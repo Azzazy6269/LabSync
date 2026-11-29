@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
+import { FullPageSkeleton } from '../components/auth/common/FullPageSkeleton';
 import { useAuth } from '../hooks/useAuth';
 import type { UserRole } from '../types/auth.types';
 import { ROUTES } from './paths';
@@ -18,7 +19,7 @@ export const RoleGuard = ({
   const { user, authStatus } = useAuth();
 
   if (authStatus === 'loading') {
-    return <div>Loading...</div>;
+    return <FullPageSkeleton />;
   }
 
   if (authStatus !== 'authenticated' || !user) {

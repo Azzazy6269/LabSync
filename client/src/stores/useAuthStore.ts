@@ -16,6 +16,7 @@ export const useAuthStore = create<AuthState>()(
       refreshToken: null,
 
       setTokens: (accessToken, refreshToken) =>
+        //console.log(accessToken, refreshToken);
         set({
           accessToken,
           refreshToken,

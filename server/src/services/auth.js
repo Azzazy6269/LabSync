@@ -241,6 +241,10 @@ const signIn = async (data) => {
         throw new APIError("Invalid email or password", 401);
     }
 
+    if(user.status=='PENDING_ADMIN_APPROVAL'){
+        throw new APIError("Accout is still pending admin approval", 401);
+    }
+
     const isPasswordMatched = await bcrypt.compare(password, user.passwordHash);
     if (!isPasswordMatched) {
         throw new APIError("Invalid email or password", 401);
