@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
+import { UsersManagementPage } from '../pages/admin/UsersManagementPage';
 import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
 import { SignInPage } from '../pages/auth/SignInPage';
@@ -52,10 +53,7 @@ export const AppRouter = () => {
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
-              <Route
-                path={ROUTES.ADMIN_USERS}
-                element={<div>Admin Users Management</div>}
-              />
+              <Route path={ROUTES.ADMIN_USERS} element={<UsersManagementPage />} />
             </Route>
           </Route>
         </Route>
