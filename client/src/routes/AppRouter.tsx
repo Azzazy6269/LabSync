@@ -7,6 +7,7 @@ import { SignInPage } from '../pages/auth/SignInPage';
 import { SignUpPage } from '../pages/auth/SignUpPage';
 import { VerifyOtpPage } from '../pages/auth/VerifyOtpPage';
 import { ProfilePage } from '../pages/profile/ProfilePage';
+import { NotFoundPage } from '../pages/status/NotFoundPage';
 import { SuspendedPage } from '../pages/status/SuspendedPage';
 import { UnauthorizedPage } from '../pages/status/UnauthorizedPage';
 import { ROUTES } from './paths';
@@ -32,7 +33,6 @@ export const AppRouter = () => {
         <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />
 
         <Route element={<ProtectedRoute />}>
-          {/* Every signed-in page lives inside MainLayout (navbar + role-based sidebar). */}
           <Route element={<MainLayout />}>
             <Route path={ROUTES.DASHBOARD} element={<div>Dashboard Page</div>} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
@@ -61,7 +61,7 @@ export const AppRouter = () => {
         </Route>
 
         <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
-        <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
