@@ -26,6 +26,8 @@ const cleanParams = (params?: GetAllUsersParams): Record<string, string | number
 };
 
 export const usersApi = {
+
+    
   // restricted to "ADMIN","SUPERVISOR","RESEARCHER"
   getAll: async (params?: GetAllUsersParams): Promise<GetAllUsersResponse> => {
     const { data } = await api.get<GetAllUsersResponse>('/users', {
@@ -60,7 +62,7 @@ export const usersApi = {
     );
     return data;
   },
-  
+
   // restricted to "ADMIN"
   deleteById: async (id: string): Promise<{ message: string }> => {
     const { data } = await api.delete<{ message: string }>(`/users/${id}`);
