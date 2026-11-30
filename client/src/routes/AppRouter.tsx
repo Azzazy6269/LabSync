@@ -1,19 +1,19 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthLayout } from '../layouts/AuthLayout';
+import { MainLayout } from '../layouts/MainLayout';
 import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
 import { SignInPage } from '../pages/auth/SignInPage';
 import { SignUpPage } from '../pages/auth/SignUpPage';
 import { VerifyOtpPage } from '../pages/auth/VerifyOtpPage';
 import { ProfilePage } from '../pages/profile/ProfilePage';
+import { NotFoundPage } from '../pages/status/NotFoundPage';
+import { SuspendedPage } from '../pages/status/SuspendedPage';
+import { UnauthorizedPage } from '../pages/status/UnauthorizedPage';
 import { ROUTES } from './paths';
 import { ProtectedRoute } from './ProtectedRoute';
 import { PublicOnlyRoute } from './PublicOnlyRoute';
 import { RoleGuard } from './RoleGuard';
-
-// TODO: replace these placeholders with real pages (e.g. ../pages/status/SuspendedPage).
-const SuspendedPage = () => <div>Your account is suspended.</div>;
-const UnauthorizedPage = () => <div>You don’t have access to this page.</div>;
 
 export const AppRouter = () => {
   return (
@@ -33,33 +33,35 @@ export const AppRouter = () => {
         <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />
 
         <Route element={<ProtectedRoute />}>
-          <Route path={ROUTES.DASHBOARD} element={<div>Dashboard Page</div>} />
-          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+          <Route element={<MainLayout />}>
+            <Route path={ROUTES.DASHBOARD} element={<div>Dashboard Page</div>} />
+            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
 
-          <Route element={<RoleGuard allowedRoles={['RESEARCHER']} />}>
-            <Route
-              path={ROUTES.RESEARCHER_PROJECTS}
-              element={<div>Researcher Projects</div>}
-            />
-          </Route>
+            <Route element={<RoleGuard allowedRoles={['RESEARCHER']} />}>
+              <Route
+                path={ROUTES.RESEARCHER_PROJECTS}
+                element={<div>Researcher Projects</div>}
+              />
+            </Route>
 
-          <Route element={<RoleGuard allowedRoles={['SUPERVISOR', 'ADMIN']} />}>
-            <Route
-              path={ROUTES.SUPERVISOR_REVIEWS}
-              element={<div>Supervisor Reviews</div>}
-            />
-          </Route>
+            <Route element={<RoleGuard allowedRoles={['SUPERVISOR', 'ADMIN']} />}>
+              <Route
+                path={ROUTES.SUPERVISOR_REVIEWS}
+                element={<div>Supervisor Reviews</div>}
+              />
+            </Route>
 
-          <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
-            <Route
-              path={ROUTES.ADMIN_USERS}
-              element={<div>Admin Users Management</div>}
-            />
+            <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
+              <Route
+                path={ROUTES.ADMIN_USERS}
+                element={<div>Admin Users Management</div>}
+              />
+            </Route>
           </Route>
         </Route>
 
         <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
-        <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
