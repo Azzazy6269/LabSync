@@ -26,18 +26,21 @@ const cleanParams = (params?: GetAllUsersParams): Record<string, string | number
 };
 
 export const usersApi = {
+  // restricted to "ADMIN","SUPERVISOR","RESEARCHER"
   getAll: async (params?: GetAllUsersParams): Promise<GetAllUsersResponse> => {
     const { data } = await api.get<GetAllUsersResponse>('/users', {
       params: cleanParams(params),
     });
     return data;
   },
-
+  
+  // restricted to "ADMIN"
   getById: async (id: string): Promise<GetUserByIdResponse> => {
     const { data } = await api.get<GetUserByIdResponse>(`/users/${id}`);
     return data;
   },
 
+  // restricted to "ADMIN"
   updateById: async (
     id: string,
     payload: UpdateUserByIdInput
@@ -45,7 +48,8 @@ export const usersApi = {
     const { data } = await api.patch<UpdateUserResponse>(`/users/${id}`, payload);
     return data;
   },
-
+  
+  // restricted to "ADMIN"
   updateStatus: async (
     id: string,
     payload: UpdateUserStatusInput
@@ -56,7 +60,8 @@ export const usersApi = {
     );
     return data;
   },
-
+  
+  // restricted to "ADMIN"
   deleteById: async (id: string): Promise<{ message: string }> => {
     const { data } = await api.delete<{ message: string }>(`/users/${id}`);
     return data;
