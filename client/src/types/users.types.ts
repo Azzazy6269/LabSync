@@ -6,7 +6,7 @@ export type AccountStatus =
   | 'REJECTED'
   | 'SUSPENDED';
 
-export type UserFilterRole = UserRole | 'USER';
+export type UserFilterRole = UserRole;
 
 export interface UserItem {
   id: string;
