@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Card } from '@/components/ui/card';
 import { TablePagination } from '@/components/shared/TablePagination';
-import { EditUserDialog } from '@/components/users/EditUserDialog';
+import { ChangeRoleDialog } from '@/components/users/ChangeRoleDialog';
 import { PendingApprovalsBanner } from '@/components/users/PendingApprovalsBanner';
 import { UserActionConfirm, type UserActionTarget } from '@/components/users/UserActionConfirm';
 import { UserDetailsSheet } from '@/components/users/UserDetailsSheet';
@@ -32,7 +32,7 @@ export function UsersManagementPage() {
   const { counts, isPending: countsPending } = useUserStatusCounts();
 
   const [detailsId, setDetailsId] = useState<string | null>(null);
-  const [editTarget, setEditTarget] = useState<UserItem | null>(null);
+  const [roleTarget, setRoleTarget] = useState<UserItem | null>(null);
   const [actionTarget, setActionTarget] = useState<UserActionTarget | null>(null);
 
   const data = usersQuery.data;
@@ -50,9 +50,9 @@ export function UsersManagementPage() {
   const pendingCount = counts.PENDING_ADMIN_APPROVAL ?? 0;
   const showPendingBanner = pendingCount > 0 && status !== 'PENDING_ADMIN_APPROVAL';
 
-  const handleEdit = (user: UserItem) => {
+  const handleChangeRole = (user: UserItem) => {
     setDetailsId(null);
-    setEditTarget(user);
+    setRoleTarget(user);
   };
 
   const handleAction = (user: UserItem, action: UserActionKey) => {
@@ -81,7 +81,7 @@ export function UsersManagementPage() {
         currentUserId={me?.id}
         isRefreshing={usersQuery.isPlaceholderData}
         onView={(user) => setDetailsId(user.id)}
-        onEdit={handleEdit}
+        onChangeRole={handleChangeRole}
         onAction={handleAction}
       />
     );
@@ -103,7 +103,13 @@ export function UsersManagementPage() {
         />
       )}
 
-      <div className="space-y-4">
+      <Card className="gap-0 overflow-hidden py-0">
+        <UserStatusTabs
+          value={status}
+          counts={counts}
+          onChange={(value) => update({ status: value ?? null })}
+        />
+
         <UsersToolbar
           searchTerm={searchTerm}
           role={role}
@@ -113,40 +119,32 @@ export function UsersManagementPage() {
           onClear={clear}
         />
 
-        <UserStatusTabs
-          value={status}
-          counts={counts}
-          onChange={(value) => update({ status: value ?? null })}
-        />
+        {renderList()}
 
-        <Card className="gap-0 overflow-hidden py-0">
-          {renderList()}
-
-          {users.length > 0 && (
-            <TablePagination
-              page={page}
-              pageCount={pageCount}
-              total={total}
-              pageSize={limit}
-              pageSizeOptions={PAGE_SIZE_OPTIONS}
-              itemLabel="users"
-              disabled={usersQuery.isPlaceholderData}
-              onPageChange={(next) => update({ page: next })}
-              onPageSizeChange={(size) => update({ limit: size })}
-            />
-          )}
-        </Card>
-      </div>
+        {users.length > 0 && (
+          <TablePagination
+            page={page}
+            pageCount={pageCount}
+            total={total}
+            pageSize={limit}
+            pageSizeOptions={PAGE_SIZE_OPTIONS}
+            itemLabel="users"
+            disabled={usersQuery.isPlaceholderData}
+            onPageChange={(next) => update({ page: next })}
+            onPageSizeChange={(size) => update({ limit: size })}
+          />
+        )}
+      </Card>
 
       <UserDetailsSheet
         userId={detailsId}
         currentUserId={me?.id}
         onOpenChange={(open) => !open && setDetailsId(null)}
-        onEdit={handleEdit}
+        onChangeRole={handleChangeRole}
         onAction={handleAction}
       />
 
-      <EditUserDialog user={editTarget} onOpenChange={(open) => !open && setEditTarget(null)} />
+      <ChangeRoleDialog user={roleTarget} onOpenChange={(open) => !open && setRoleTarget(null)} />
 
       <UserActionConfirm target={actionTarget} onClose={() => setActionTarget(null)} />
     </div>
