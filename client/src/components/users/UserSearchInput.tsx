@@ -10,7 +10,7 @@ interface UserSearchInputProps {
   delay?: number;
 }
 
-/** Waits until the user stops typing before it updates the list. */
+/** Waits until the user stops typing before it updates the list. The API searches name and email only. */
 export function UserSearchInput({ value, onChange, delay = 400 }: UserSearchInputProps) {
   const [text, setText] = useState(value);
   const timer = useRef<number | undefined>(undefined);
@@ -36,15 +36,18 @@ export function UserSearchInput({ value, onChange, delay = 400 }: UserSearchInpu
   };
 
   return (
-    <div className="relative w-full sm:max-w-sm">
+    <div className="relative w-full lg:max-w-sm">
       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
       <Input
-        type="search"
+        type="text"
+        inputMode="search"
+        enterKeyHint="search"
+        autoComplete="off"
         value={text}
         onChange={(event) => handleChange(event.target.value)}
-        placeholder="Search by name, email or phone"
-        aria-label="Search users"
-        className="pl-9 pr-9 [&::-webkit-search-cancel-button]:hidden"
+        placeholder="Search by name or email"
+        aria-label="Search users by name or email"
+        className="pl-9 pr-9"
       />
       {text && (
         <Button

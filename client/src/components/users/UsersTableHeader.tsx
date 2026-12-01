@@ -1,15 +1,17 @@
 import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
+const HEAD = 'h-11 px-4 text-xs font-medium text-muted-foreground';
+
 export function UsersTableHeader() {
   return (
-    <TableHeader>
-      <TableRow>
-        <TableHead>User</TableHead>
-        <TableHead>Role</TableHead>
-        <TableHead>Status</TableHead>
-        <TableHead className="hidden lg:table-cell">Job title and phone</TableHead>
-        <TableHead className="hidden md:table-cell">Joined</TableHead>
-        <TableHead className="w-12 text-right">
+    <TableHeader className="bg-muted/40">
+      <TableRow className="hover:bg-transparent">
+        <TableHead className={HEAD}>User</TableHead>
+        <TableHead className={HEAD}>Role</TableHead>
+        <TableHead className={HEAD}>Status</TableHead>
+        <TableHead className={`${HEAD} hidden lg:table-cell`}>Job title</TableHead>
+        <TableHead className={`${HEAD} hidden xl:table-cell`}>Joined</TableHead>
+        <TableHead className={`${HEAD} w-14 text-right`}>
           <span className="sr-only">Actions</span>
         </TableHead>
       </TableRow>

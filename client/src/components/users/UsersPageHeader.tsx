@@ -1,5 +1,7 @@
-import { LoaderCircle, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
+import { LoaderCircle, RefreshCw, UserPlus } from 'lucide-react';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { ROUTES } from '@/routes/paths';
 
 interface UsersPageHeaderProps {
   onRefresh: () => void;
@@ -15,10 +17,16 @@ export function UsersPageHeader({ onRefresh, isRefreshing }: UsersPageHeaderProp
           Review sign-up requests, change roles and control who can access the lab workspace.
         </p>
       </div>
-      <Button variant="outline" size="sm" onClick={onRefresh} disabled={isRefreshing}>
-        {isRefreshing ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
-        Refresh
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button variant="outline" size="sm" onClick={onRefresh} disabled={isRefreshing}>
+          {isRefreshing ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
+          Refresh
+        </Button>
+        <Link to={ROUTES.ADMIN_CREATE_ADMIN} className={buttonVariants({ size: 'sm' })}>
+          <UserPlus />
+          Create admin
+        </Link>
+      </div>
     </div>
   );
 }

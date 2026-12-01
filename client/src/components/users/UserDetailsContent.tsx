@@ -13,13 +13,12 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { InfoRow } from '@/components/auth/profile/InfoRow';
-import { RoleBadge } from '@/components/auth/profile/RoleBadge';
-import { UserAvatar } from '@/components/auth/profile/UserAvatar';
 import { CopyButton } from '@/components/auth/common/CopyButton';
 import { Button } from '@/components/ui/button';
 import { ROLE_META, STATUS_META } from '@/constants/auth.constants';
 import type { UserItem } from '@/types/users.types';
 import { formatDate, maskNationalId } from '@/utils/auth.utils';
+import { UserRoleTag } from './UserRoleTag';
 import { UserStatusBadge } from './UserStatusBadge';
 
 export function UserDetailsContent({ user }: { user: UserItem }) {
@@ -28,15 +27,12 @@ export function UserDetailsContent({ user }: { user: UserItem }) {
 
   return (
     <div className="space-y-6 p-6">
-      <div className="flex items-center gap-4">
-        <UserAvatar name={user.fullName} size="xl" />
-        <div className="min-w-0 space-y-1.5">
-          <p className="truncate text-lg font-semibold tracking-tight">{user.fullName}</p>
-          <p className="truncate text-sm text-muted-foreground">{user.jobTitle}</p>
-          <div className="flex flex-wrap gap-2">
-            <RoleBadge role={user.role} />
-            <UserStatusBadge status={user.status} />
-          </div>
+      <div className="space-y-2">
+        <p className="text-xl font-semibold tracking-tight">{user.fullName}</p>
+        <p className="text-sm text-muted-foreground">{user.jobTitle}</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <UserRoleTag role={user.role} />
+          <UserStatusBadge status={user.status} />
         </div>
       </div>
 

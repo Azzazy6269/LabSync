@@ -1,4 +1,4 @@
-import { LoaderCircle, Pencil, RefreshCw, TriangleAlert } from 'lucide-react';
+import { LoaderCircle, RefreshCw, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -19,7 +19,7 @@ interface UserDetailsSheetProps {
   userId: string | null;
   currentUserId?: string;
   onOpenChange: (open: boolean) => void;
-  onEdit: (user: UserItem) => void;
+  onChangeRole: (user: UserItem) => void;
   onAction: (user: UserItem, action: UserActionKey) => void;
 }
 
@@ -27,7 +27,7 @@ export function UserDetailsSheet({
   userId,
   currentUserId,
   onOpenChange,
-  onEdit,
+  onChangeRole,
   onAction,
 }: UserDetailsSheetProps) {
   const { data: user, isPending, isError, refetch, isRefetching } = useUser(userId ?? undefined);
@@ -62,9 +62,9 @@ export function UserDetailsSheet({
 
         {user && (
           <div className="flex flex-wrap gap-2 border-t p-4">
-            <Button variant="outline" onClick={() => onEdit(user)}>
-              <Pencil />
-              Edit user
+            <Button variant="outline" disabled={isSelf} onClick={() => onChangeRole(user)}>
+              <ShieldCheck />
+              Change role
             </Button>
             {getStatusActions(user.status).map((key) => {
               const config = USER_ACTIONS[key];

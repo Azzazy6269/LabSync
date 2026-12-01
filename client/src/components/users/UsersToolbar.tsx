@@ -22,7 +22,7 @@ export function UsersToolbar({
   onClear,
 }: UsersToolbarProps) {
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center lg:justify-between">
       <UserSearchInput value={searchTerm} onChange={onSearchChange} />
       <div className="flex flex-wrap items-center gap-2">
         <RoleFilterChips value={role} onChange={onRoleChange} />
