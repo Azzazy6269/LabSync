@@ -46,7 +46,7 @@ const updateUserByIdBody = Joi.object({
         .optional(),
 
     role: Joi.string()
-        .valid('RESEARCHER', 'ADMIN', 'SUPERVISOR')
+        .valid('RESEARCHER', 'ADMIN', 'SUPERVISOR','MEMBER')
         .optional()
         .messages({
             'any.only': 'Invalid role specified'

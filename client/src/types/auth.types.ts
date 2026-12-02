@@ -37,3 +37,5 @@ export interface RefreshTokenData {
   accessToken: string;
   refreshToken: string;
 }
+
+export type CreateAdminResponse = ApiResponse<{ user: User }>;

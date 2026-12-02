@@ -18,5 +18,5 @@ export const ROUTES = {
   RESEARCHER_PROJECTS: '/researcher/projects',
   SUPERVISOR_REVIEWS: '/supervisor/reviews',
   ADMIN_USERS: '/admin/users',
-  LabSync_AI: '/member/labsync ai',
+  ADMIN_CREATE_ADMIN: '/admin/create-admin',
 } as const;

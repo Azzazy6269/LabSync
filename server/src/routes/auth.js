@@ -18,5 +18,5 @@ router.patch('/change-password', authenticate, validate(schemas.changePasswordSc
 router.post('/refresh-token', validate(schemas.refreshTokenSchema), authController.refreshToken);
 router.get('/me',authenticate, authController.getProfileData);
 router.patch('/me',authenticate, validate(schemas.updateProfileSchema), authController.editProfileData);
-
+router.post('/create-admin', authenticate, restrictTo('ADMIN'), validate(schemas.createAdminSchema), authController.createAdmin);
 module.exports = router;

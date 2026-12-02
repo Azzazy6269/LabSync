@@ -1,4 +1,4 @@
-import { Ellipsis, Eye, Pencil, Trash2 } from 'lucide-react';
+import { Ellipsis, Eye, ShieldCheck, Trash2 } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -16,11 +16,17 @@ interface UserActionsMenuProps {
   user: UserItem;
   isSelf: boolean;
   onView: () => void;
-  onEdit: () => void;
+  onChangeRole: () => void;
   onAction: (action: UserActionKey) => void;
 }
 
-export function UserActionsMenu({ user, isSelf, onView, onEdit, onAction }: UserActionsMenuProps) {
+export function UserActionsMenu({
+  user,
+  isSelf,
+  onView,
+  onChangeRole,
+  onAction,
+}: UserActionsMenuProps) {
   const statusActions = getStatusActions(user.status);
 
   return (
@@ -38,9 +44,9 @@ export function UserActionsMenu({ user, isSelf, onView, onEdit, onAction }: User
             <Eye />
             View details
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={onEdit}>
-            <Pencil />
-            Edit user
+          <DropdownMenuItem disabled={isSelf} onClick={onChangeRole}>
+            <ShieldCheck />
+            Change role
           </DropdownMenuItem>
         </DropdownMenuGroup>
 

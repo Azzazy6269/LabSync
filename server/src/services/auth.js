@@ -387,6 +387,70 @@ const getProfileData = async (userId) => {
 };
 
 
+const createAdmin = async (adminData, creatorAdminId) => {
+    const { email, fullName, phone, nationalId, password, repeatPassword } = adminData;
+
+    if (password !== repeatPassword) {
+        throw new APIError("Passwords do not match", 400);
+    }
+
+    const existingVerifiedEmail = await prisma.user.findUnique({ where: { email, isEmailVerified:true } });
+    if (existingVerifiedEmail) {
+        throw new APIError("User with the same email already exists", 400);
+    }
+
+    const existingVerifiedNationalId = await prisma.user.findUnique({ where: { nationalId, isEmailVerified:true } });
+    if (existingVerifiedNationalId) {
+        throw new APIError("User with the same national ID already exists", 400);
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    const existingEmailOrNationalId = await prisma.user.findFirst({ where: {
+        OR: [
+            { email },
+            { nationalId }
+        ],
+        }
+     });
+    let newAdmin;
+    if (existingEmailOrNationalId) {
+        newAdmin = await prisma.user.update({
+            where: { id: existingEmailOrNationalId.id },
+            data: {
+                email,
+                fullName,
+                phone,
+                nationalId,
+                jobTitle:'System Adminstrator',
+                role:'ADMIN',
+                passwordHash,
+                status:'APPROVED',
+                isEmailVerified:true,
+                approvedById:creatorAdminId,
+                createdAt: new Date()
+            }
+        });
+    }else{
+        newAdmin = await prisma.user.create({
+            data: {
+                email,
+                fullName,
+                phone,
+                nationalId,
+                jobTitle:'System Administrator',
+                role:'ADMIN',
+                status:'APPROVED',
+                isEmailVerified:true,
+                approvedById:creatorAdminId,
+                passwordHash
+            }
+        });
+    }
+
+    return newAdmin;
+};
+
 module.exports = {
     signUp,
     signIn,
@@ -397,5 +461,6 @@ module.exports = {
     forgotPassword,
     resetPassword,
     refreshToken,
-    getProfileData
+    getProfileData,
+    createAdmin
 };

@@ -1,12 +1,20 @@
 import { Ban, RotateCcw, Trash2, UserCheck, UserX, type LucideIcon } from 'lucide-react';
-import { ROLE_META } from '@/constants/auth.constants';
 import type { UserRole } from '@/types/auth.types';
 import type { AccountStatus, UserFilterRole } from '@/types/users.types';
 
 export const DEFAULT_PAGE_SIZE = 10;
 export const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
-export const ROLE_FILTER_VALUES: UserFilterRole[] = ['ADMIN', 'SUPERVISOR', 'RESEARCHER', 'USER'];
+/** Short role names used across the users pages. */
+export const ROLE_LABELS: Record<UserRole, string> = {
+  ADMIN: 'Admin',
+  SUPERVISOR: 'Supervisor',
+  RESEARCHER: 'Researcher',
+  MEMBER: 'Member',
+};
+
+/** Values the backend accepts for the `role` filter. */
+export const ROLE_FILTER_VALUES: UserFilterRole[] = ['ADMIN', 'SUPERVISOR', 'RESEARCHER', 'MEMBER'];
 
 export const STATUS_VALUES: AccountStatus[] = [
   'PENDING_ADMIN_APPROVAL',
@@ -15,13 +23,12 @@ export const STATUS_VALUES: AccountStatus[] = [
   'REJECTED',
 ];
 
-/** 'USER' is the value the API uses to filter lab members. */
 export const ROLE_FILTER_OPTIONS: { value: UserFilterRole | undefined; label: string }[] = [
   { value: undefined, label: 'All roles' },
-  { value: 'ADMIN', label: ROLE_META.ADMIN.label },
-  { value: 'SUPERVISOR', label: ROLE_META.SUPERVISOR.label },
-  { value: 'RESEARCHER', label: ROLE_META.RESEARCHER.label },
-  { value: 'USER', label: ROLE_META.MEMBER.label },
+  { value: 'ADMIN', label: ROLE_LABELS.ADMIN },
+  { value: 'SUPERVISOR', label: ROLE_LABELS.SUPERVISOR },
+  { value: 'RESEARCHER', label: ROLE_LABELS.RESEARCHER },
+  { value: 'MEMBER', label: ROLE_LABELS.MEMBER },
 ];
 
 export const STATUS_TABS: { value: AccountStatus | undefined; label: string }[] = [
@@ -32,9 +39,9 @@ export const STATUS_TABS: { value: AccountStatus | undefined; label: string }[] 
   { value: 'REJECTED', label: 'Rejected' },
 ];
 
-/** The update endpoint does not accept MEMBER, so it is not offered in the edit form. */
-export type EditableRole = Exclude<UserRole, 'MEMBER'>;
-export const EDITABLE_ROLES: EditableRole[] = ['RESEARCHER', 'SUPERVISOR', 'ADMIN'];
+/** The update endpoint does not accept ADMIN, so it is not offered in the edit form. */
+export type EditableRole = Exclude<UserRole, 'ADMIN'>;
+export const EDITABLE_ROLES: EditableRole[] = ['RESEARCHER', 'SUPERVISOR', 'MEMBER'];
 
 export type UserActionKey = 'approve' | 'reject' | 'suspend' | 'reactivate' | 'delete';
 

@@ -172,6 +172,38 @@ export const refreshTokenSchema = z.object({
   refreshToken: z.string().min(1, 'Refresh token is required'),
 });
 
+
+export const createAdminSchema = z
+  .object({
+    fullName: z
+      .string()
+      .trim()
+      .min(3, 'Full name must be at least 3 characters long')
+      .max(100, 'Full name must not exceed 100 characters'),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .email('Please provide a valid email address'),
+    password: passwordSchema,
+    repeatPassword: z.string().min(1, 'Please confirm your password'),
+    phone: z
+      .string()
+      .trim()
+      .regex(
+        egyptianPhoneRegex,
+        'Please enter a valid Egyptian phone number (11 digits starting with 01)'
+      ),
+    nationalId: z
+      .string()
+      .trim()
+      .regex(nationalIdRegex, 'National ID must be exactly 14 digits'),
+    
+  })
+  .refine((data) => data.password === data.repeatPassword, {
+    message: 'Passwords do not match',
+    path: ['repeatPassword'],
+  });
 // ================= Inferred DTO Types =================
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type SignInInput = z.infer<typeof signInSchema>;
@@ -182,3 +214,4 @@ export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 export type RefreshTokenInput = z.infer<typeof refreshTokenSchema>;
+export type CreateAdminInput = z.infer<typeof createAdminSchema>;

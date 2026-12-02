@@ -23,7 +23,7 @@ const getAllUsersQuery = Joi.object({
             'number.max': 'Limit cannot exceed 100'
         }),
     role: Joi.string()
-        .valid('ADMIN', 'SUPERVISOR', 'RESEARCHER', 'USER')
+        .valid('ADMIN', 'SUPERVISOR', 'RESEARCHER', 'MEMBER')
         .optional(),
     status: Joi.string()
         .valid('PENDING_ADMIN_APPROVAL', 'APPROVED', 'REJECTED','SUSPENDED')

@@ -14,7 +14,7 @@ const forgotPasswordSchema = require('./forgotPasswordSchema');
 const resetPasswordSchema = require('./resetPasswordSchema');
 const refreshTokenSchema = require('./refreshTokenSchema');
 const updateProfileSchema = require('./updateProfileSchema');
-
+const createAdminSchema = require('./createAdminSchema')
 
 module.exports = {
     signUpSchema,
@@ -25,5 +25,6 @@ module.exports = {
     forgotPasswordSchema,
     resetPasswordSchema,
     refreshTokenSchema,
-    updateProfileSchema
+    updateProfileSchema,
+    createAdminSchema
 };

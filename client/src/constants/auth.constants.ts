@@ -25,7 +25,7 @@ export const ROLE_META: Record<UserRole, { label: string; description: string }>
     description: 'Review your team’s work and sign off on results.',
   },
   MEMBER: {
-    label: 'Lab member',
+    label: 'Member',
     description: 'Access LabSync knowledge Base.',
   },
   ADMIN: {

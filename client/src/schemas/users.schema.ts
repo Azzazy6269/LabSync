@@ -10,7 +10,7 @@ export const accountStatusSchema = z.enum([
   'SUSPENDED',
 ]);
 
-export const userRoleSchema = z.enum(['RESEARCHER', 'ADMIN', 'SUPERVISOR']);
+export const userRoleSchema = z.enum(['RESEARCHER', 'ADMIN', 'SUPERVISOR','MEMBER']);
 
 // 1. Query Params Schema (GET /users)
 export const getAllUsersQuerySchema = z.object({
