@@ -39,7 +39,6 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    /* ألوان إضافية لحالات النظام (اختياري لكن مهم لـ LabSync) */
     --color-success: var(--success);
     --color-success-foreground: var(--success-foreground);
     --color-warning: var(--warning);
@@ -54,112 +53,102 @@
 }
 
 :root {
-    --background: oklch(0.988 0.004 215);
-    --foreground: oklch(0.19 0.025 220);
+    --background: oklch(0.985 0.003 185);
+    --foreground: oklch(0.18 0.02 195);
 
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.19 0.025 220);
+    --card-foreground: oklch(0.18 0.02 195);
 
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.19 0.025 220);
+    --popover-foreground: oklch(0.18 0.02 195);
 
-    --primary: #4b9cb3;
-    --primary-foreground: oklch(0.99 0.004 215);
+    --primary: oklch(0.52 0.12 178);
+    --primary-foreground: oklch(0.99 0.005 178);
 
-    --secondary: oklch(0.945 0.018 215);
-    --secondary-foreground: oklch(0.28 0.045 215);
+    --secondary: oklch(0.945 0.015 180);
+    --secondary-foreground: oklch(0.26 0.04 180);
 
-    --muted: oklch(0.955 0.01 215);
-    --muted-foreground: oklch(0.48 0.022 220);
+    --muted: oklch(0.955 0.008 185);
+    --muted-foreground: oklch(0.46 0.018 190);
 
-    --accent: oklch(0.935 0.024 212);
-    --accent-foreground: oklch(0.24 0.045 215);
+    --accent: oklch(0.93 0.025 178);
+    --accent-foreground: oklch(0.22 0.045 178);
 
-    --destructive: oklch(0.56 0.21 25);
+    --destructive: oklch(0.55 0.21 25);
 
-    --success: oklch(0.58 0.14 162);
-    --success-foreground: oklch(0.99 0.005 162);
-    --warning: oklch(0.75 0.15 72);
-    --warning-foreground: oklch(0.22 0.04 72);
+    --success: oklch(0.56 0.15 150);
+    --success-foreground: oklch(0.99 0.005 150);
+    --warning: oklch(0.74 0.16 70);
+    --warning-foreground: oklch(0.20 0.04 70);
 
-    --border: oklch(0.905 0.014 215);
-    --input: oklch(0.89 0.016 215);
-    --ring: #4b9cb3;
+    --border: oklch(0.90 0.012 185);
+    --input: oklch(0.89 0.014 185);
+    --ring: oklch(0.52 0.12 178);
 
-    --chart-1: #4b9cb3;
-    --chart-2: oklch(0.68 0.12 175);
-    --chart-3: oklch(0.72 0.13 55);
-    --chart-4: oklch(0.54 0.09 245);
-    --chart-5: oklch(0.65 0.11 35);
+    --chart-1: oklch(0.52 0.12 178); /* Teal */
+    --chart-2: oklch(0.62 0.14 250); /* Indigo Blue */
+    --chart-3: oklch(0.70 0.15 65);  /* Warm Amber */
+    --chart-4: oklch(0.58 0.14 310); /* Plum / Violet */
+    --chart-5: oklch(0.64 0.16 25);  /* Coral */
 
     --radius: 0.625rem;
 
-    --sidebar: oklch(0.972 0.009 215);
-    --sidebar-foreground: oklch(0.22 0.028 220);
-    --sidebar-primary: #4b9cb3;
-    --sidebar-primary-foreground: oklch(0.99 0.004 215);
-    --sidebar-accent: oklch(0.93 0.022 215);
-    --sidebar-accent-foreground: oklch(0.22 0.04 215);
-    --sidebar-border: oklch(0.90 0.015 215);
-    --sidebar-ring: #4b9cb3;
+    --sidebar: oklch(0.968 0.008 182);
+    --sidebar-foreground: oklch(0.20 0.025 190);
+    --sidebar-primary: oklch(0.52 0.12 178);
+    --sidebar-primary-foreground: oklch(0.99 0.005 178);
+    --sidebar-accent: oklch(0.925 0.022 178);
+    --sidebar-accent-foreground: oklch(0.20 0.045 178);
+    --sidebar-border: oklch(0.895 0.014 182);
+    --sidebar-ring: oklch(0.52 0.12 178);
 }
 
 .dark {
-    /* 1. أغمق طبقة: الخلفية الرئيسية للصفحة */
-    --background: oklch(0.115 0.015 225);
-    --foreground: oklch(0.96 0.008 215);
+    --background: oklch(0.13 0.012 195);
+    --foreground: oklch(0.96 0.006 185);
 
-    /* 2. القائمة الجانبية: أفتح بدرجة ملحوظة عن الخلفية لفصلها بصرياً */
-    --sidebar: oklch(25.405% 0.03777 228.773);
-    --sidebar-foreground: oklch(0.94 0.01 215);
-    --sidebar-primary: #5bb2ca;
-    --sidebar-primary-foreground: oklch(0.12 0.02 225);
-    --sidebar-accent: oklch(0.24 0.032 220);
-    --sidebar-accent-foreground: oklch(0.98 0.005 215);
-    --sidebar-border: oklch(0.28 0.025 222);
-    --sidebar-ring: #5bb2ca;
+    --sidebar: oklch(0.175 0.016 192);
+    --sidebar-foreground: oklch(0.94 0.008 185);
+    --sidebar-primary: oklch(0.68 0.13 176);
+    --sidebar-primary-foreground: oklch(0.12 0.02 180);
+    --sidebar-accent: oklch(0.23 0.028 182);
+    --sidebar-accent-foreground: oklch(0.98 0.005 180);
+    --sidebar-border: oklch(0.26 0.02 190);
+    --sidebar-ring: oklch(0.68 0.13 176);
 
-    /* 3. الكروت والحاويات: قفزة واضحة في الإضاءة (من 0.115 إلى 0.185) */
-    --card: oklch(24.987% 0.03429 225.329);
-    --card-foreground: oklch(0.96 0.008 215);
+    --card: oklch(0.19 0.018 192);
+    --card-foreground: oklch(0.96 0.006 185);
 
-    /* 4. القوائم المنسدلة والنوافذ المنبثقة: أعلى طبقة (الأفتح) */
-    --popover: oklch(28.37% 0.04923 221.627);
-    --popover-foreground: oklch(0.97 0.006 215);
+    --popover: oklch(0.23 0.022 190);
+    --popover-foreground: oklch(0.97 0.005 185);
 
-    /* اللون الأساسي: تفتيح طفيف لزيادة التباين على الخلفيات الداكنة */
-    --primary: #5bb2ca;
-    --primary-foreground: oklch(0.12 0.025 225);
+    --primary: oklch(0.68 0.13 176);
+    --primary-foreground: oklch(0.12 0.025 180);
 
-    /* الأزرار الثانوية والعناصر التفاعلية داخل الكروت */
-    --secondary: oklch(29.495% 0.00563 236.911);
-    --secondary-foreground: oklch(0.94 0.012 215);
+    --secondary: oklch(0.24 0.018 192);
+    --secondary-foreground: oklch(0.94 0.01 185);
 
-    /* المساحات الخافتة والـ Skeletons */
-    --muted: oklch(34.5% 0.03984 221.702);
-    --muted-foreground: oklch(0.72 0.018 215);
+    --muted: oklch(0.25 0.02 192);
+    --muted-foreground: oklch(0.70 0.015 185);
 
-    /* تأثير التمرير (Hover) */
-    --accent: oklch(43.549% 0.06143 220.828);
-    --accent-foreground: oklch(0.98 0.005 215);
+    --accent: oklch(0.28 0.035 180);
+    --accent-foreground: oklch(0.98 0.005 180);
 
-    /* ألوان الحالات (تباين أعلى للوضوح) */
-    --destructive: oklch(0.66 0.20 24);
-    --success: oklch(0.70 0.15 162);
-    --success-foreground: oklch(0.13 0.03 162);
-    --warning: oklch(0.80 0.15 75);
-    --warning-foreground: oklch(0.15 0.03 75);
+    --destructive: oklch(0.65 0.20 25);
+    --success: oklch(0.68 0.15 150);
+    --success-foreground: oklch(0.13 0.03 150);
+    --warning: oklch(0.78 0.15 70);
+    --warning-foreground: oklch(0.15 0.03 70);
 
-    /* الحدود والمدخلات: إزالة الشفافية الزائدة وزيادة الإضاءة لتحديد الحواف */
-    --border: oklch(44.528% 0.08087 224.122);
-    --input: oklch(34.5% 0.03984 221.702);
-    --ring: #5bb2ca;
+    --border: oklch(0.29 0.024 188);
+    --input: oklch(0.26 0.022 190);
+    --ring: oklch(0.68 0.13 176);
 
-    --chart-1: #5bb2ca;
-    --chart-2: oklch(0.74 0.13 175);
-    --chart-3: oklch(0.78 0.14 55);
-    --chart-4: oklch(0.66 0.12 245);
-    --chart-5: oklch(0.72 0.13 35);
+    --chart-1: oklch(0.68 0.13 176);
+    --chart-2: oklch(0.68 0.14 250);
+    --chart-3: oklch(0.76 0.14 65);
+    --chart-4: oklch(0.68 0.14 310);
+    --chart-5: oklch(0.70 0.15 25);
 }
 
 @layer base {
