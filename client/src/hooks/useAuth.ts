@@ -12,7 +12,9 @@ import type {
   ResetPasswordInput,
   ChangePasswordInput,
   UpdateProfileInput,
+  CreateAdminInput,
 } from '../schemas/auth.schema';
+import { userKeys } from './useUsers';
 
 export const authKeys = {
   all: ['auth'] as const,
@@ -149,4 +151,15 @@ export const useLogout = () => {
     logout();
     queryClient.clear(); // remove all cached data
   };
+};
+
+export const useCreateAdmin = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: CreateAdminInput) => authApi.createAdmin(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+    },
+  });
 };

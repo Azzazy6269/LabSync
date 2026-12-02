@@ -1,5 +1,6 @@
 import { api } from './axios';
 import type {
+  CreateAdminInput,
   SignUpInput,
   SignInInput,
   VerifyOtpInput,
@@ -11,6 +12,7 @@ import type {
   RefreshTokenInput,
 } from '../schemas/auth.schema';
 import type {
+  CreateAdminResponse,
   ApiResponse,
   SignInData,
   RefreshTokenData,
@@ -77,6 +79,11 @@ export const authApi = {
 
   updateProfile: async (payload: UpdateProfileInput): Promise<ApiResponse<{ user: User }>> => {
     const { data } = await api.patch<ApiResponse<{ user: User }>>('/auth/me', payload);
+    return data;
+  },
+
+  createAdmin: async (payload: CreateAdminInput): Promise<CreateAdminResponse> => {
+    const { data } = await api.post<CreateAdminResponse>('/users/create-admin', payload);
     return data;
   },
 };
