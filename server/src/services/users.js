@@ -1,13 +1,14 @@
 const prisma = require('../../config/prisma');
 const APIError = require('../../utils/APIError');
 
-
 const getAllUsers = async (query) => {
     const page = Math.max(1, Number(query.page) || 1);
     const limit = Math.max(1, Number(query.limit) || 10);
     const { role, status, searchTerm } = query;
 
-    const where = {};
+    const where = {
+        isEmailVerified: true
+    };
 
     if (role) {
         where.role = role;
@@ -128,6 +129,7 @@ const updateUserById = async (id, updateData) => {
         throw error;
     }
 };
+
 
 
 module.exports = {

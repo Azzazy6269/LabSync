@@ -39,9 +39,9 @@ export const STATUS_TABS: { value: AccountStatus | undefined; label: string }[] 
   { value: 'REJECTED', label: 'Rejected' },
 ];
 
-/** The update endpoint does not accept MEMBER, so it is not offered in the edit form. */
-export type EditableRole = Exclude<UserRole, 'MEMBER'>;
-export const EDITABLE_ROLES: EditableRole[] = ['RESEARCHER', 'SUPERVISOR', 'ADMIN'];
+/** The update endpoint does not accept ADMIN, so it is not offered in the edit form. */
+export type EditableRole = Exclude<UserRole, 'ADMIN'>;
+export const EDITABLE_ROLES: EditableRole[] = ['RESEARCHER', 'SUPERVISOR', 'MEMBER'];
 
 export type UserActionKey = 'approve' | 'reject' | 'suspend' | 'reactivate' | 'delete';
 

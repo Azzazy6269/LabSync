@@ -387,6 +387,57 @@ const getProfileData = async (userId) => {
 };
 
 
+const createAdmin = async (adminData, creatorAdminId) => {
+    const { email, fullName, phone, nationalId, password, repeatPassword } = adminData;
+
+    if (password !== repeatPassword) {
+        throw new APIError("Passwords do not match", 400);
+    }
+
+    const existingEmail = await prisma.user.findUnique({ where: { email } });
+    if (existingEmail) {
+        throw new APIError("User with the same email already exists", 400);
+    }
+
+    const existingNationalId = await prisma.user.findUnique({ where: { nationalId } });
+    if (existingNationalId) {
+        throw new APIError("User with the same national ID already exists", 400);
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    const newAdmin = await prisma.user.create({
+        data: {
+            email,
+            fullName,
+            phone,
+            nationalId,
+            jobTitle: 'System Administrator',
+            passwordHash,
+            role: 'ADMIN',
+            status: 'APPROVED',
+            isEmailVerified: true,
+            approvedById: creatorAdminId
+        },
+        select: {
+            id: true,
+            email: true,
+            fullName: true,
+            phone: true,
+            nationalId: true,
+            jobTitle: true,
+            role: true,
+            status: true,
+            approvedById: true,
+            isEmailVerified: true,
+            createdAt: true,
+            updatedAt: true
+        }
+    });
+
+    return newAdmin;
+};
+
 module.exports = {
     signUp,
     signIn,
@@ -397,5 +448,6 @@ module.exports = {
     forgotPassword,
     resetPassword,
     refreshToken,
-    getProfileData
+    getProfileData,
+    createAdmin
 };

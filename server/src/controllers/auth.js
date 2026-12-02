@@ -136,7 +136,17 @@ const editProfileData = async (req, res, next) => {
     }
 };
 
-
+const createAdmin = async (req, res, next) => {
+    try {
+        const user = await authService.createAdmin(req.body, req.user.id);
+        res.status(201).json({
+            message: "Admin created successfully",
+            data: { user }
+        });
+    } catch (error) {
+        next(error);
+    }
+};
 
 module.exports = {
     signUp,
@@ -148,5 +158,6 @@ module.exports = {
     forgotPassword,
     resetPassword,
     refreshToken,
-    getProfileData
+    getProfileData,
+    createAdmin
 };
