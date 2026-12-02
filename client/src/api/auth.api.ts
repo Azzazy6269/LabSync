@@ -83,7 +83,7 @@ export const authApi = {
   },
 
   createAdmin: async (payload: CreateAdminInput): Promise<CreateAdminResponse> => {
-    const { data } = await api.post<CreateAdminResponse>('/users/create-admin', payload);
+    const { data } = await api.post<CreateAdminResponse>('/auth/create-admin', payload);
     return data;
   },
 };

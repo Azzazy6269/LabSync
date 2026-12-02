@@ -198,11 +198,7 @@ export const createAdminSchema = z
       .string()
       .trim()
       .regex(nationalIdRegex, 'National ID must be exactly 14 digits'),
-    jobTitle: z
-      .string()
-      .trim()
-      .min(2, 'Job title must be at least 2 characters long')
-      .max(100, 'Job title must not exceed 100 characters'),
+    
   })
   .refine((data) => data.password === data.repeatPassword, {
     message: 'Passwords do not match',
