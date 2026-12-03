@@ -466,11 +466,8 @@ const getLatestFinalPaper = async (projectId, currentUser) => {
  * 8. Secure Document Download
  */
 const getDocumentForDownload = async (projectId, documentId, currentUser) => {
-    await verifyWorkspaceAccess(projectId, currentUser, [
-        'IN_PROGRESS',
-        'PENDING_FINAL_APPROVAL',
-        'PUBLISHED'
-    ]);
+    // Documents are downloadable in every status; only the author, supervisor or admin pass this check.
+    await verifyWorkspaceAccess(projectId, currentUser, []);
 
     const document = await prisma.document.findUnique({
         where: { id: documentId }

@@ -186,6 +186,7 @@ const getProjectById = async (id, currentUser = null) => {
             description: true,
             field: true,
             status: true,
+            rejectionReason: true,
             createdAt: true,
             updatedAt: true,
             author: {

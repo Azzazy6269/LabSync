@@ -1,5 +1,6 @@
 import {
   ClipboardCheck,
+  FilePlus,
   FlaskConical,
   LayoutDashboard,
   UserPlus,
@@ -48,9 +49,16 @@ export const NAV_SECTIONS: NavSection[] = [
       },
       {
         id: 'projects',
-        label: 'My projects',
+        label: 'My research',
         to: ROUTES.RESEARCHER_PROJECTS,
         icon: FlaskConical,
+        roles: ['RESEARCHER'],
+      },
+      {
+        id: 'submit-project',
+        label: 'Submit research',
+        to: ROUTES.RESEARCHER_SUBMIT_PROJECT,
+        icon: FilePlus,
         roles: ['RESEARCHER'],
       },
     ],
