@@ -15,8 +15,13 @@ export const ROUTES = {
   PROFILE: '/profile',
 
   // Role-Specific Examples
-  RESEARCHER_PROJECTS: '/researcher/projects',
+  RESEARCHER_PROJECTS: '/researcher/research',
+  RESEARCHER_PROJECT_DETAILS: '/researcher/research/:projectId',
+  RESEARCHER_SUBMIT_PROJECT: '/researcher/submit-research',
   SUPERVISOR_REVIEWS: '/supervisor/reviews',
   ADMIN_USERS: '/admin/users',
   ADMIN_CREATE_ADMIN: '/admin/create-admin',
 } as const;
+
+export const getResearcherProjectPath = (projectId: string) =>
+  `${ROUTES.RESEARCHER_PROJECTS}/${projectId}`;

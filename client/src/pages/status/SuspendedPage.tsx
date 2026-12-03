@@ -18,7 +18,7 @@ const INFO_ITEMS: StatusInfoItem[] = [
   {
     icon: ShieldAlert,
     title: 'What this means',
-    description: 'Your projects and workspace pages are locked while the suspension is active.',
+    description: 'Your research and workspace pages are locked while the suspension is active.',
   },
   {
     icon: LifeBuoy,

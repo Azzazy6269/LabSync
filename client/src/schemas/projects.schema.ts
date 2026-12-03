@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MAX_PDF_SIZE_BYTES, MAX_PDF_SIZE_MB } from '../constants/projects.constants';
 
 export const projectStatusSchema = z.enum([
   'PENDING_SUPERVISOR_ACKNOWLEDGEMENT',
@@ -14,6 +15,9 @@ const pdfFileSchema = (requiredMessage: string) =>
     .instanceof(File, { message: requiredMessage })
     .refine((file) => file.type === 'application/pdf', {
       message: 'Only PDF files are allowed',
+    })
+    .refine((file) => file.size <= MAX_PDF_SIZE_BYTES, {
+      message: `File size cannot exceed ${MAX_PDF_SIZE_MB} MB`,
     });
 
 // 1. Submit New Proposal (POST /projects)

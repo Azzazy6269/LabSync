@@ -63,6 +63,7 @@ export interface ProjectDetails {
   description: string;
   field: string;
   status: ProjectStatus;
+  rejectionReason?: string | null;
   createdAt: string;
   updatedAt: string;
   author: {
