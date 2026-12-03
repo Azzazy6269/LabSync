@@ -9,6 +9,9 @@ import { SignInPage } from '../pages/auth/SignInPage';
 import { SignUpPage } from '../pages/auth/SignUpPage';
 import { VerifyOtpPage } from '../pages/auth/VerifyOtpPage';
 import { ProfilePage } from '../pages/profile/ProfilePage';
+const MyProjectsPage = () => <div>My Projects Page</div>; //import { MyProjectsPage } from '../pages/researcher/MyProjectsPage';
+const ProjectDetailsPage = () => <div>Project Details Page</div>; //import { ProjectDetailsPage } from '../pages/researcher/ProjectDetailsPage';
+const SubmitProposalPage = () => <div>Submit Proposal Page</div>; //import { SubmitProposalPage } from '../pages/researcher/SubmitProposalPage';
 import { NotFoundPage } from '../pages/status/NotFoundPage';
 import { SuspendedPage } from '../pages/status/SuspendedPage';
 import { UnauthorizedPage } from '../pages/status/UnauthorizedPage';
@@ -40,10 +43,9 @@ export const AppRouter = () => {
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
 
             <Route element={<RoleGuard allowedRoles={['RESEARCHER']} />}>
-              <Route
-                path={ROUTES.RESEARCHER_PROJECTS}
-                element={<div>Researcher Projects</div>}
-              />
+              <Route path={ROUTES.RESEARCHER_PROJECTS} element={<MyProjectsPage />} />
+              <Route path={ROUTES.RESEARCHER_PROJECT_DETAILS} element={<ProjectDetailsPage />} />
+              <Route path={ROUTES.RESEARCHER_SUBMIT_PROJECT} element={<SubmitProposalPage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['SUPERVISOR', 'ADMIN']} />}>
