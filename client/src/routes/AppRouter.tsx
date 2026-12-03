@@ -10,7 +10,7 @@ import { SignUpPage } from '../pages/auth/SignUpPage';
 import { VerifyOtpPage } from '../pages/auth/VerifyOtpPage';
 import { ProfilePage } from '../pages/profile/ProfilePage';
 const MyProjectsPage = () => <div>My Projects Page</div>; //import { MyProjectsPage } from '../pages/researcher/MyProjectsPage';
-const ProjectDetailsPage = () => <div>Project Details Page</div>; //import { ProjectDetailsPage } from '../pages/researcher/ProjectDetailsPage';
+import { ProjectDetailsPage } from '../pages/researcher/ProjectDetailsPage';
 import { SubmitProposalPage } from '../pages/researcher/SubmitProposalPage';
 import { NotFoundPage } from '../pages/status/NotFoundPage';
 import { SuspendedPage } from '../pages/status/SuspendedPage';
