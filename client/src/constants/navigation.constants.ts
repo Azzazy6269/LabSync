@@ -82,6 +82,13 @@ export const NAV_SECTIONS: NavSection[] = [
     label: 'Administration',
     items: [
       {
+        id: 'admin-research',
+        label: 'All research',
+        to: ROUTES.ADMIN_RESEARCH,
+        icon: FlaskConical,
+        roles: ['ADMIN'],
+      },
+      {
         id: 'users',
         label: 'Users',
         to: ROUTES.ADMIN_USERS,
