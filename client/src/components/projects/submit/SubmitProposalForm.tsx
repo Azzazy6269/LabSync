@@ -98,14 +98,9 @@ export function SubmitProposalForm({ onSubmitted }: SubmitProposalFormProps) {
             icon={FlaskConical}
             placeholder="e.g. Bioinformatics"
             maxLength={100}
-            list={FIELD_LIST_ID}
             autoComplete="off"
           />
-          <datalist id={FIELD_LIST_ID}>
-            {SCIENTIFIC_FIELD_SUGGESTIONS.map((suggestion) => (
-              <option key={suggestion} value={suggestion} />
-            ))}
-          </datalist>
+          
 
           <FormField
             control={form.control}
