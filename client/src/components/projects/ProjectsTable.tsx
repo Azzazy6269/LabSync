@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import type { MouseEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -29,12 +30,28 @@ interface ProjectsTableProps {
   getDetailsPath: (projectId: string) => string;
   /** Dims the rows while a new page or filter is loading. */
   isRefreshing?: boolean;
+  /** Opens the details when any part of a row is clicked. */
+  clickableRows?: boolean;
 }
 
 interface ProjectEntryProps {
   project: ProjectListItem;
   person: PersonColumn;
   path: string;
+  clickable: boolean;
+}
+
+/** Mouse shortcut only: keyboard users use the links inside the row. */
+function useRowClick(path: string, enabled: boolean) {
+  const navigate = useNavigate();
+  if (!enabled) return undefined;
+
+  return (event: MouseEvent<HTMLElement>) => {
+    // Links keep their own behaviour, and selecting text does not navigate.
+    if ((event.target as HTMLElement).closest('a, button')) return;
+    if (window.getSelection()?.toString()) return;
+    navigate(path);
+  };
 }
 
 /** A table from the md breakpoint up, a list of cards below it. */
@@ -43,6 +60,7 @@ export function ProjectsTable({
   person,
   getDetailsPath,
   isRefreshing = false,
+  clickableRows = false,
 }: ProjectsTableProps) {
   return (
     <>
@@ -56,6 +74,7 @@ export function ProjectsTable({
                 project={project}
                 person={person}
                 path={getDetailsPath(project.id)}
+                clickable={clickableRows}
               />
             ))}
           </TableBody>
@@ -69,6 +88,7 @@ export function ProjectsTable({
             project={project}
             person={person}
             path={getDetailsPath(project.id)}
+            clickable={clickableRows}
           />
         ))}
       </div>
@@ -152,9 +172,11 @@ function OpenButton({ project, path }: { project: ProjectListItem; path: string 
   );
 }
 
-function ProjectRow({ project, person, path }: ProjectEntryProps) {
+function ProjectRow({ project, person, path, clickable }: ProjectEntryProps) {
+  const handleClick = useRowClick(path, clickable);
+
   return (
-    <TableRow>
+    <TableRow onClick={handleClick} className={cn(clickable && 'cursor-pointer')}>
       <TableCell className="max-w-80 px-4 py-3.5">
         <ProjectIdentity project={project} path={path} />
       </TableCell>
@@ -174,9 +196,17 @@ function ProjectRow({ project, person, path }: ProjectEntryProps) {
   );
 }
 
-function ProjectCard({ project, person, path }: ProjectEntryProps) {
+function ProjectCard({ project, person, path, clickable }: ProjectEntryProps) {
+  const handleClick = useRowClick(path, clickable);
+
   return (
-    <div className="flex items-start justify-between gap-3 border-b p-4 last:border-b-0">
+    <div
+      onClick={handleClick}
+      className={cn(
+        'flex items-start justify-between gap-3 border-b p-4 last:border-b-0',
+        clickable && 'cursor-pointer'
+      )}
+    >
       <div className="min-w-0 space-y-2.5">
         <ProjectIdentity project={project} path={path} />
         <ProjectStatusBadge status={project.status} />

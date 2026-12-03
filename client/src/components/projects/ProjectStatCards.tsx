@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils';
 interface ProjectStatCardsProps {
   counts: Partial<Record<ProjectCountKey, number>>;
   isPending: boolean;
+  /** The admin sees what needs their own review. */
+  audience?: 'researcher' | 'admin';
 }
 
 interface Stat {
@@ -18,7 +20,12 @@ interface Stat {
   tone: Tone;
 }
 
-export function ProjectStatCards({ counts, isPending }: ProjectStatCardsProps) {
+export function ProjectStatCards({
+  counts,
+  isPending,
+  audience = 'researcher',
+}: ProjectStatCardsProps) {
+  const isAdmin = audience === 'admin';
   const awaiting =
     counts.PENDING_ADMIN_APPROVAL !== undefined &&
     counts.PENDING_SUPERVISOR_ACKNOWLEDGEMENT !== undefined &&
@@ -29,8 +36,20 @@ export function ProjectStatCards({ counts, isPending }: ProjectStatCardsProps) {
       : undefined;
 
   const stats: Stat[] = [
-    { label: 'Total research', value: counts.total, hint: 'Everything you submitted', icon: Library, tone: 'neutral' },
-    { label: 'Awaiting review', value: awaiting, hint: 'Waiting for a decision', icon: Hourglass, tone: 'warning' },
+    {
+      label: 'Total research',
+      value: counts.total,
+      hint: isAdmin ? 'All submitted research' : 'Everything you submitted',
+      icon: Library,
+      tone: 'neutral',
+    },
+    {
+      label: isAdmin ? 'Needs your review' : 'Awaiting review',
+      value: isAdmin ? counts.PENDING_ADMIN_APPROVAL : awaiting,
+      hint: isAdmin ? 'Approve or reject' : 'Waiting for a decision',
+      icon: Hourglass,
+      tone: 'warning',
+    },
     { label: 'In progress', value: counts.IN_PROGRESS, hint: 'Active research', icon: FlaskConical, tone: 'neutral' },
     { label: 'Published', value: counts.PUBLISHED, hint: 'Approved final papers', icon: BookOpenCheck, tone: 'success' },
   ];

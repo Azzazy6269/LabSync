@@ -1,7 +1,14 @@
 import { FilterX } from 'lucide-react';
 import { SearchInput } from '@/components/shared/SearchInput';
 import { Button } from '@/components/ui/button';
-import { PROJECT_STATUS_TABS } from '@/constants/projects.constants';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { PROJECT_STATUS_TABS, SCIENTIFIC_FIELD_SUGGESTIONS } from '@/constants/projects.constants';
 import type { ProjectCountKey } from '@/hooks/useProjectStatusCounts';
 import { cn } from '@/lib/utils';
 import type { ProjectStatus } from '@/types/projects.types';
@@ -14,9 +21,12 @@ interface ProjectsFiltersProps {
   onStatusChange: (status: ProjectStatus | undefined) => void;
   onSearchChange: (term: string) => void;
   onClear: () => void;
+  field?: string;
+  /** Pass it to show the scientific field filter. */
+  onFieldChange?: (field: string | undefined) => void;
 }
 
-/** Top of the research card: status tabs, then search. */
+/** Top of the research card: status tabs, then search and the optional field filter. */
 export function ProjectsFilters({
   status,
   search,
@@ -25,6 +35,8 @@ export function ProjectsFilters({
   onStatusChange,
   onSearchChange,
   onClear,
+  field,
+  onFieldChange,
 }: ProjectsFiltersProps) {
   return (
     <>
@@ -69,11 +81,14 @@ export function ProjectsFilters({
       </div>
 
       <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
-        <SearchInput
-          value={search}
-          onChange={onSearchChange}
-          placeholder="Search by title, field or description"
-        />
+        <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+          <SearchInput
+            value={search}
+            onChange={onSearchChange}
+            placeholder="Search by title, field or description"
+          />
+          {onFieldChange && <FieldFilter value={field ?? ''} onChange={onFieldChange} />}
+        </div>
         {hasFilters && (
           <Button type="button" variant="ghost" size="sm" className="self-start" onClick={onClear}>
             <FilterX />
@@ -82,5 +97,44 @@ export function ProjectsFilters({
         )}
       </div>
     </>
+  );
+}
+
+const ALL_FIELDS = 'all';
+
+function FieldFilter({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (field: string | undefined) => void;
+}) {
+  // A field typed in the URL stays selectable even if it is not a suggestion.
+  const fields =
+    value && !SCIENTIFIC_FIELD_SUGGESTIONS.includes(value)
+      ? [value, ...SCIENTIFIC_FIELD_SUGGESTIONS]
+      : SCIENTIFIC_FIELD_SUGGESTIONS;
+  const items = [
+    { value: ALL_FIELDS, label: 'All fields' },
+    ...fields.map((name) => ({ value: name, label: name })),
+  ];
+
+  return (
+    <Select
+      items={items}
+      value={value || ALL_FIELDS}
+      onValueChange={(next) => onChange(!next || next === ALL_FIELDS ? undefined : String(next))}
+    >
+      <SelectTrigger className="w-full sm:w-52" aria-label="Filter by scientific field">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger={false}>
+        {items.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
