@@ -20,6 +20,8 @@ interface WorkspaceChatProps {
   /** False once the research is published: the chat stays readable but read only. */
   canWrite: boolean;
   socketStatus: SocketStatus;
+  /** Why the live connection is down, when known. */
+  socketError: string | null;
   /** Names of the people writing right now. */
   typingNames: string[];
   onTyping: (isTyping: boolean) => void;
@@ -39,6 +41,7 @@ export function WorkspaceChat({
   currentUserId,
   canWrite,
   socketStatus,
+  socketError,
   typingNames,
   onTyping,
 }: WorkspaceChatProps) {
@@ -206,6 +209,11 @@ export function WorkspaceChat({
             )}
           />
           {SOCKET_LABELS[socketStatus]}
+          {socketStatus !== 'connected' && socketError && (
+            <span className="max-w-40 truncate" title={socketError}>
+              ({socketError})
+            </span>
+          )}
         </span>
       </div>
 

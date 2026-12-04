@@ -53,7 +53,7 @@ export function WorkspacePage() {
   const { projectId } = useParams<{ projectId: string }>();
   const { user } = useAuth();
   const overviewQuery = useWorkspaceOverview(projectId);
-  const { status: socketStatus, typingNames, sendTyping } = useWorkspaceSocket(projectId);
+  const { status: socketStatus, errorMessage: socketError, typingNames, sendTyping } = useWorkspaceSocket(projectId);
 
   const overview = overviewQuery.data;
   const isSupervisor = user?.role === 'SUPERVISOR';
@@ -139,6 +139,7 @@ export function WorkspacePage() {
             currentUserId={user.id}
             canWrite={isWorkspaceActive(project.status)}
             socketStatus={socketStatus}
+            socketError={socketError}
             typingNames={typingNames}
             onTyping={sendTyping}
           />
