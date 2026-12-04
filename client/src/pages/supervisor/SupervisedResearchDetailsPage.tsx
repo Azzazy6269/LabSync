@@ -8,9 +8,11 @@ import { SupervisorStatusNotice } from '@/components/projects/supervisor/Supervi
 import { ListMessage } from '@/components/shared/ListMessage';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { OpenWorkspaceButton } from '@/components/workspace/OpenWorkspaceButton';
 import { useProject } from '@/hooks/useProjects';
 import { ROUTES } from '@/routes/paths';
 import { getResearchErrorMessage } from '@/utils/projects.utils';
+import { isWorkspaceActive } from '@/utils/workspace.utils';
 
 /** Supervisor view of one research. The API blocks research assigned to someone else. */
 export function SupervisedResearchDetailsPage() {
@@ -75,6 +77,8 @@ export function SupervisedResearchDetailsPage() {
         actions={
           project.status === 'PENDING_SUPERVISOR_ACKNOWLEDGEMENT' ? (
             <AcknowledgeAction key={project.id} project={project} />
+          ) : isWorkspaceActive(project.status) ? (
+            <OpenWorkspaceButton projectId={project.id} status={project.status} role="SUPERVISOR" />
           ) : undefined
         }
       />

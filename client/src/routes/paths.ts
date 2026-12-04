@@ -18,8 +18,12 @@ export const ROUTES = {
   RESEARCHER_PROJECTS: '/researcher/research',
   RESEARCHER_PROJECT_DETAILS: '/researcher/research/:projectId',
   RESEARCHER_SUBMIT_PROJECT: '/researcher/submit-research',
+  RESEARCHER_WORKSPACES: '/researcher/workspaces',
+  RESEARCHER_WORKSPACE: '/researcher/workspaces/:projectId',
   SUPERVISOR_REVIEWS: '/supervisor/reviews',
   SUPERVISOR_REVIEW_DETAILS: '/supervisor/reviews/:projectId',
+  SUPERVISOR_WORKSPACES: '/supervisor/workspaces',
+  SUPERVISOR_WORKSPACE: '/supervisor/workspaces/:projectId',
   ADMIN_USERS: '/admin/users',
   ADMIN_CREATE_ADMIN: '/admin/create-admin',
   ADMIN_RESEARCH: '/admin/research',
@@ -34,3 +38,9 @@ export const getSupervisorResearchPath = (projectId: string) =>
 
 export const getAdminResearchPath = (projectId: string) =>
   `${ROUTES.ADMIN_RESEARCH}/${projectId}`;
+
+export const getResearcherWorkspacePath = (projectId: string) =>
+  `${ROUTES.RESEARCHER_WORKSPACES}/${projectId}`;
+
+export const getSupervisorWorkspacePath = (projectId: string) =>
+  `${ROUTES.SUPERVISOR_WORKSPACES}/${projectId}`;
