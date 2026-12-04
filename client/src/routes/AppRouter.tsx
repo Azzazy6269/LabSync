@@ -1,7 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { MainLayout } from '../layouts/MainLayout';
+import { AdminResearchDetailsPage } from '../pages/admin/AdminResearchDetailsPage';
 import { CreateAdminPage } from '../pages/admin/CreateAdminPage';
+import { ResearchManagementPage } from '../pages/admin/ResearchManagementPage';
 import { UsersManagementPage } from '../pages/admin/UsersManagementPage';
 import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
@@ -15,6 +17,8 @@ import { SubmitProposalPage } from '../pages/researcher/SubmitProposalPage';
 import { NotFoundPage } from '../pages/status/NotFoundPage';
 import { SuspendedPage } from '../pages/status/SuspendedPage';
 import { UnauthorizedPage } from '../pages/status/UnauthorizedPage';
+import { SupervisedResearchDetailsPage } from '../pages/supervisor/SupervisedResearchDetailsPage';
+import { SupervisedResearchPage } from '../pages/supervisor/SupervisedResearchPage';
 import { ROUTES } from './paths';
 import { ProtectedRoute } from './ProtectedRoute';
 import { PublicOnlyRoute } from './PublicOnlyRoute';
@@ -48,16 +52,19 @@ export const AppRouter = () => {
               <Route path={ROUTES.RESEARCHER_SUBMIT_PROJECT} element={<SubmitProposalPage />} />
             </Route>
 
-            <Route element={<RoleGuard allowedRoles={['SUPERVISOR', 'ADMIN']} />}>
+            <Route element={<RoleGuard allowedRoles={['SUPERVISOR']} />}>
+              <Route path={ROUTES.SUPERVISOR_REVIEWS} element={<SupervisedResearchPage />} />
               <Route
-                path={ROUTES.SUPERVISOR_REVIEWS}
-                element={<div>Supervisor Reviews</div>}
+                path={ROUTES.SUPERVISOR_REVIEW_DETAILS}
+                element={<SupervisedResearchDetailsPage />}
               />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
               <Route path={ROUTES.ADMIN_USERS} element={<UsersManagementPage />} />
               <Route path={ROUTES.ADMIN_CREATE_ADMIN} element={<CreateAdminPage />} />
+              <Route path={ROUTES.ADMIN_RESEARCH} element={<ResearchManagementPage />} />
+              <Route path={ROUTES.ADMIN_RESEARCH_DETAILS} element={<AdminResearchDetailsPage />} />
             </Route>
           </Route>
         </Route>

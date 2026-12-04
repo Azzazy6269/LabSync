@@ -69,11 +69,10 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       {
         id: 'reviews',
-        label: 'Review queue',
-        roleLabels: { ADMIN: 'All reviews' },
+        label: 'Supervised research',
         to: ROUTES.SUPERVISOR_REVIEWS,
         icon: ClipboardCheck,
-        roles: ['SUPERVISOR', 'ADMIN'],
+        roles: ['SUPERVISOR'],
       },
     ],
   },
@@ -81,6 +80,13 @@ export const NAV_SECTIONS: NavSection[] = [
     id: 'administration',
     label: 'Administration',
     items: [
+      {
+        id: 'admin-research',
+        label: 'All research',
+        to: ROUTES.ADMIN_RESEARCH,
+        icon: FlaskConical,
+        roles: ['ADMIN'],
+      },
       {
         id: 'users',
         label: 'Users',

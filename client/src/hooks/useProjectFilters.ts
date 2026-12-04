@@ -12,9 +12,10 @@ export interface ProjectFiltersPatch {
   limit?: number;
   status?: ProjectStatus | null;
   search?: string;
+  field?: string;
 }
 
-/** Keeps page, status and search in the URL so a filtered list survives refresh and "back". */
+/** Keeps page, status, search and field in the URL so a filtered list survives refresh and "back". */
 export function useProjectFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -30,6 +31,7 @@ export function useProjectFilters() {
   const status = PROJECT_STATUS_VALUES.find((value) => value === statusParam);
 
   const search = searchParams.get('q') ?? '';
+  const field = searchParams.get('field') ?? '';
 
   const update = useCallback(
     (patch: ProjectFiltersPatch) => {
@@ -43,6 +45,7 @@ export function useProjectFilters() {
 
           if ('status' in patch) write('status', patch.status);
           if ('search' in patch) write('q', patch.search);
+          if ('field' in patch) write('field', patch.field);
           if ('limit' in patch) write('limit', patch.limit);
           // Any change goes back to page 1 unless a page is given.
           write('page', patch.page && patch.page > 1 ? patch.page : null);
@@ -55,11 +58,17 @@ export function useProjectFilters() {
     [setSearchParams]
   );
 
-  const clear = useCallback(() => update({ status: null, search: '' }), [update]);
+  const clear = useCallback(() => update({ status: null, search: '', field: '' }), [update]);
 
   const params = useMemo<GetAllProjectsParams>(
-    () => ({ page, limit, status, search: search || undefined }),
-    [page, limit, status, search]
+    () => ({
+      page,
+      limit,
+      status,
+      search: search || undefined,
+      field: field || undefined,
+    }),
+    [page, limit, status, search, field]
   );
 
   return {
@@ -68,7 +77,8 @@ export function useProjectFilters() {
     limit,
     status,
     search,
-    hasFilters: Boolean(status || search),
+    field,
+    hasFilters: Boolean(status || search || field),
     update,
     clear,
   };
