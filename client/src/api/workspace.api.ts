@@ -93,7 +93,8 @@ export const workspaceApi = {
       formData.append('title', payload.title.trim());
     }
     if (payload.attachment) {
-      formData.append('attachment', payload.attachment);
+      // The upload middleware (uploadWorkspaceAttachment) reads the file from the `draftDoc` field.
+      formData.append('draftDoc', payload.attachment);
     }
 
     const { data } = await api.post<WorkspaceMessageMutationResponse>(

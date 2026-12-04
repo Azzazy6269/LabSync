@@ -7,9 +7,11 @@ import { ResearcherStatusNotice } from '@/components/projects/details/Researcher
 import { ListMessage } from '@/components/shared/ListMessage';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { OpenWorkspaceButton } from '@/components/workspace/OpenWorkspaceButton';
 import { useProject } from '@/hooks/useProjects';
 import { ROUTES } from '@/routes/paths';
 import { getResearchErrorMessage } from '@/utils/projects.utils';
+import { isWorkspaceActive } from '@/utils/workspace.utils';
 
 /** Researcher view of one research. The API blocks research that belongs to someone else. */
 export function ProjectDetailsPage() {
@@ -68,7 +70,15 @@ export function ProjectDetailsPage() {
         isRefreshing={projectQuery.isFetching}
         onRefresh={() => void projectQuery.refetch()}
       />
-      <ProjectDetailsView project={project} notice={<ResearcherStatusNotice project={project} />} />
+      <ProjectDetailsView
+        project={project}
+        notice={<ResearcherStatusNotice project={project} />}
+        actions={
+          isWorkspaceActive(project.status) ? (
+            <OpenWorkspaceButton projectId={project.id} status={project.status} role="RESEARCHER" />
+          ) : undefined
+        }
+      />
     </div>
   );
 }

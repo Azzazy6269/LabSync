@@ -24,7 +24,7 @@ if (process.env.NODE_ENV === 'development') {
 
 // Middlewares
 app.set('trust proxy', 1);
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
 app.use(helmet());
 app.use(xss());
 app.use(hpp());

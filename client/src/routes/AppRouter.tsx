@@ -19,6 +19,8 @@ import { SuspendedPage } from '../pages/status/SuspendedPage';
 import { UnauthorizedPage } from '../pages/status/UnauthorizedPage';
 import { SupervisedResearchDetailsPage } from '../pages/supervisor/SupervisedResearchDetailsPage';
 import { SupervisedResearchPage } from '../pages/supervisor/SupervisedResearchPage';
+import { WorkspaceListPage } from '../pages/workspace/WorkspaceListPage';
+import { WorkspacePage } from '../pages/workspace/WorkspacePage';
 import { ROUTES } from './paths';
 import { ProtectedRoute } from './ProtectedRoute';
 import { PublicOnlyRoute } from './PublicOnlyRoute';
@@ -50,6 +52,8 @@ export const AppRouter = () => {
               <Route path={ROUTES.RESEARCHER_PROJECTS} element={<MyProjectsPage />} />
               <Route path={ROUTES.RESEARCHER_PROJECT_DETAILS} element={<ProjectDetailsPage />} />
               <Route path={ROUTES.RESEARCHER_SUBMIT_PROJECT} element={<SubmitProposalPage />} />
+              <Route path={ROUTES.RESEARCHER_WORKSPACES} element={<WorkspaceListPage />} />
+              <Route path={ROUTES.RESEARCHER_WORKSPACE} element={<WorkspacePage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['SUPERVISOR']} />}>
@@ -58,6 +62,8 @@ export const AppRouter = () => {
                 path={ROUTES.SUPERVISOR_REVIEW_DETAILS}
                 element={<SupervisedResearchDetailsPage />}
               />
+              <Route path={ROUTES.SUPERVISOR_WORKSPACES} element={<WorkspaceListPage />} />
+              <Route path={ROUTES.SUPERVISOR_WORKSPACE} element={<WorkspacePage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
