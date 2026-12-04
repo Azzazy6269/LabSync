@@ -17,6 +17,8 @@ import { SubmitProposalPage } from '../pages/researcher/SubmitProposalPage';
 import { NotFoundPage } from '../pages/status/NotFoundPage';
 import { SuspendedPage } from '../pages/status/SuspendedPage';
 import { UnauthorizedPage } from '../pages/status/UnauthorizedPage';
+import { SupervisedResearchDetailsPage } from '../pages/supervisor/SupervisedResearchDetailsPage';
+import { SupervisedResearchPage } from '../pages/supervisor/SupervisedResearchPage';
 import { ROUTES } from './paths';
 import { ProtectedRoute } from './ProtectedRoute';
 import { PublicOnlyRoute } from './PublicOnlyRoute';
@@ -50,10 +52,11 @@ export const AppRouter = () => {
               <Route path={ROUTES.RESEARCHER_SUBMIT_PROJECT} element={<SubmitProposalPage />} />
             </Route>
 
-            <Route element={<RoleGuard allowedRoles={['SUPERVISOR', 'ADMIN']} />}>
+            <Route element={<RoleGuard allowedRoles={['SUPERVISOR']} />}>
+              <Route path={ROUTES.SUPERVISOR_REVIEWS} element={<SupervisedResearchPage />} />
               <Route
-                path={ROUTES.SUPERVISOR_REVIEWS}
-                element={<div>Supervisor Reviews</div>}
+                path={ROUTES.SUPERVISOR_REVIEW_DETAILS}
+                element={<SupervisedResearchDetailsPage />}
               />
             </Route>
 

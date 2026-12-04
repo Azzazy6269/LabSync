@@ -132,16 +132,8 @@ function FieldFilter({
       value={value || ALL_FIELDS}
       onValueChange={(next) => onChange(!next || next === ALL_FIELDS ? undefined : String(next))}
     >
-      <SelectTrigger className="w-full sm:w-52" aria-label="Filter by scientific field">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false}>
-        {items.map((item) => (
-          <SelectItem key={item.value} value={item.value}>
-            {item.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
+      
+      
     </Select>
   );
 }

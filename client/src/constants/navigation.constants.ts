@@ -69,11 +69,10 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       {
         id: 'reviews',
-        label: 'Review queue',
-        roleLabels: { ADMIN: 'All reviews' },
+        label: 'Supervised research',
         to: ROUTES.SUPERVISOR_REVIEWS,
         icon: ClipboardCheck,
-        roles: ['SUPERVISOR', 'ADMIN'],
+        roles: ['SUPERVISOR'],
       },
     ],
   },

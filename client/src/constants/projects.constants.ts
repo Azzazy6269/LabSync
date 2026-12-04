@@ -17,6 +17,14 @@ export const PROJECT_STATUS_VALUES: ProjectStatus[] = [
   'REJECTED',
 ];
 
+/** Statuses a supervisor can see: they are assigned only after the admin review. */
+export const SUPERVISOR_STATUS_VALUES: ProjectStatus[] = [
+  'PENDING_SUPERVISOR_ACKNOWLEDGEMENT',
+  'IN_PROGRESS',
+  'PENDING_FINAL_APPROVAL',
+  'PUBLISHED',
+];
+
 export const PROJECT_STATUS_META: Record<ProjectStatus, { label: string; className: string }> = {
   PENDING_ADMIN_APPROVAL: { label: 'Under admin review', className: TONE_CLASSES.warning },
   PENDING_SUPERVISOR_ACKNOWLEDGEMENT: { label: 'Awaiting supervisor', className: TONE_CLASSES.warning },
