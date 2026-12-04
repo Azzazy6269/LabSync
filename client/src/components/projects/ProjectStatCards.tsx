@@ -8,8 +8,8 @@ import { cn } from '@/lib/utils';
 interface ProjectStatCardsProps {
   counts: Partial<Record<ProjectCountKey, number>>;
   isPending: boolean;
-  /** The admin sees what needs their own review. */
-  audience?: 'researcher' | 'admin';
+  /** Changes the first two cards to match what this role cares about. */
+  audience?: 'researcher' | 'admin' | 'supervisor';
 }
 
 interface Stat {
@@ -25,31 +25,42 @@ export function ProjectStatCards({
   isPending,
   audience = 'researcher',
 }: ProjectStatCardsProps) {
-  const isAdmin = audience === 'admin';
-  const awaiting =
-    counts.PENDING_ADMIN_APPROVAL !== undefined &&
-    counts.PENDING_SUPERVISOR_ACKNOWLEDGEMENT !== undefined &&
-    counts.PENDING_FINAL_APPROVAL !== undefined
-      ? counts.PENDING_ADMIN_APPROVAL +
-        counts.PENDING_SUPERVISOR_ACKNOWLEDGEMENT +
-        counts.PENDING_FINAL_APPROVAL
+  const {
+    PENDING_ADMIN_APPROVAL: adminReview,
+    PENDING_SUPERVISOR_ACKNOWLEDGEMENT: acknowledgement,
+    PENDING_FINAL_APPROVAL: finalReview,
+  } = counts;
+
+  /** Undefined until every part has loaded. */
+  const sum = (...values: (number | undefined)[]) =>
+    values.every((value) => value !== undefined)
+      ? values.reduce<number>((total, value) => total + (value ?? 0), 0)
       : undefined;
 
+  const copy = {
+    researcher: {
+      totalHint: 'Everything you submitted',
+      label: 'Awaiting review',
+      value: sum(adminReview, acknowledgement, finalReview),
+      hint: 'Waiting for a decision',
+    },
+    admin: {
+      totalHint: 'All submitted research',
+      label: 'Needs your review',
+      value: adminReview,
+      hint: 'Approve or reject',
+    },
+    supervisor: {
+      totalHint: 'Assigned to you',
+      label: 'Needs your action',
+      value: sum(acknowledgement, finalReview),
+      hint: 'Acknowledge or review',
+    },
+  }[audience];
+
   const stats: Stat[] = [
-    {
-      label: 'Total research',
-      value: counts.total,
-      hint: isAdmin ? 'All submitted research' : 'Everything you submitted',
-      icon: Library,
-      tone: 'neutral',
-    },
-    {
-      label: isAdmin ? 'Needs your review' : 'Awaiting review',
-      value: isAdmin ? counts.PENDING_ADMIN_APPROVAL : awaiting,
-      hint: isAdmin ? 'Approve or reject' : 'Waiting for a decision',
-      icon: Hourglass,
-      tone: 'warning',
-    },
+    { label: 'Total research', value: counts.total, hint: copy.totalHint, icon: Library, tone: 'neutral' },
+    { label: copy.label, value: copy.value, hint: copy.hint, icon: Hourglass, tone: 'warning' },
     { label: 'In progress', value: counts.IN_PROGRESS, hint: 'Active research', icon: FlaskConical, tone: 'neutral' },
     { label: 'Published', value: counts.PUBLISHED, hint: 'Approved final papers', icon: BookOpenCheck, tone: 'success' },
   ];

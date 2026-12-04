@@ -17,6 +17,8 @@ interface ProjectsFiltersProps {
   status: ProjectStatus | undefined;
   search: string;
   counts: Partial<Record<ProjectCountKey, number>>;
+  /** Limits the status tabs. "All research" always stays. */
+  statuses?: ProjectStatus[];
   hasFilters: boolean;
   onStatusChange: (status: ProjectStatus | undefined) => void;
   onSearchChange: (term: string) => void;
@@ -31,6 +33,7 @@ export function ProjectsFilters({
   status,
   search,
   counts,
+  statuses,
   hasFilters,
   onStatusChange,
   onSearchChange,
@@ -38,6 +41,10 @@ export function ProjectsFilters({
   field,
   onFieldChange,
 }: ProjectsFiltersProps) {
+  const tabs = statuses
+    ? PROJECT_STATUS_TABS.filter((tab) => !tab.value || statuses.includes(tab.value))
+    : PROJECT_STATUS_TABS;
+
   return (
     <>
       <div className="border-b">
@@ -46,7 +53,7 @@ export function ProjectsFilters({
           aria-label="Filter by status"
           className="flex gap-1 overflow-x-auto overflow-y-hidden px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {PROJECT_STATUS_TABS.map((tab) => {
+          {tabs.map((tab) => {
             const selected = tab.value === status;
             const count = counts[tab.value ?? 'total'];
             return (
