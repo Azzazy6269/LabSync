@@ -28,6 +28,7 @@ export const ROUTES = {
   ADMIN_CREATE_ADMIN: '/admin/create-admin',
   ADMIN_RESEARCH: '/admin/research',
   ADMIN_RESEARCH_DETAILS: '/admin/research/:projectId',
+  KNOWLEDGE_BASE: '/knowledge-base',
 } as const;
 
 export const getResearcherResearchPath = (projectId: string) =>

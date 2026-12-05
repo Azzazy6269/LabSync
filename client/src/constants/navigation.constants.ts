@@ -7,6 +7,7 @@ import {
   UserPlus,
   UserRound,
   Users,
+  Book,
   type LucideIcon,
 } from 'lucide-react';
 import { ROUTES } from '@/routes/paths';
@@ -122,6 +123,13 @@ export const NAV_SECTIONS: NavSection[] = [
     id: 'account',
     label: 'Account',
     items: [
+      {
+        id: 'knowledgebase',
+        label: 'Knowledge Base',
+        to: ROUTES.KNOWLEDGE_BASE,
+        icon: Book,
+        roles: ['SUPERVISOR','RESEARCHER','MEMBER'],
+      },
       {
         id: 'profile',
         label: 'Profile',
