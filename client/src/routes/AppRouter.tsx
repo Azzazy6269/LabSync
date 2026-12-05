@@ -26,6 +26,8 @@ import { ROUTES } from './paths';
 import { ProtectedRoute } from './ProtectedRoute';
 import { PublicOnlyRoute } from './PublicOnlyRoute';
 import { RoleGuard } from './RoleGuard';
+import { RagSearchPage } from '../pages/rag/RagSearchPage'
+
 
 export const AppRouter = () => {
   return (
@@ -69,6 +71,10 @@ export const AppRouter = () => {
               <Route path={ROUTES.ADMIN_CREATE_ADMIN} element={<CreateAdminPage />} />
               <Route path={ROUTES.ADMIN_RESEARCH} element={<ResearchManagementPage />} />
               <Route path={ROUTES.ADMIN_RESEARCH_DETAILS} element={<AdminResearchDetailsPage />} />
+            </Route>
+
+            <Route element={<RoleGuard allowedRoles={['SUPERVISOR','RESEARCHER','MEMBER']} />}>
+              <Route path={ROUTES.KNOWLEDGE_BASE} element={<RagSearchPage />} />
             </Route>
           </Route>
         </Route>
