@@ -168,8 +168,7 @@ async function main() {
   const projectPendingFinal = await prisma.project.create({
     data: {
       title: 'Core Java Programming',
-      description:
-        'An empirical study about programming language Java.',
+      description: 'An empirical study about programming language Java.',
       field: 'Computer Science',
       status: ProjectStatus.PENDING_FINAL_APPROVAL,
       authorId: researcher1.id,
@@ -431,7 +430,6 @@ async function main() {
     },
   });
 
-
   // ==========================================
   // 7. SEED NOTIFICATIONS
   // ==========================================
@@ -439,58 +437,59 @@ async function main() {
 
   await prisma.notification.createMany({
     data: [
-      // 1. FINAL_PAPER_SUBMITTED ->  Admin (unread)
+      // 1. FINAL_PAPER_SUBMITTED -> Supervisor (unread)
       {
-        userId: admin.id,
+        userId: supervisor.id,
+        projectId: projectPendingFinal.id,
         type: NotificationType.FINAL_PAPER_SUBMITTED,
         title: 'Final Paper Awaiting Approval',
         message: `Alex Vance submitted the camera-ready final paper for "${projectPendingFinal.title}".`,
-        link: `/projects/${projectPendingFinal.id}`,
         isRead: false,
-        createdAt: new Date(Date.now() - 10 * 60 * 1000), //10 minutes ago
+        createdAt: new Date(Date.now() - 10 * 60 * 1000), // 10 minutes ago
       },
-      // 2. PROJECT_ASSIGNED ->  Supervisor (unread)
+      // 2. PROJECT_ASSIGNED -> Supervisor (unread)
       {
         userId: supervisor.id,
+        projectId: projectPendingSupervisor.id,
         type: NotificationType.PROJECT_ASSIGNED,
         title: 'New Project Supervision Request',
-        message: `Jane Google assigned you as supervisor for "${projectPendingSupervisor.title}".`,
-        link: `/projects/${projectPendingSupervisor.id}`,
+        message: `You have been assigned as supervisor for "${projectPendingSupervisor.title}".`,
         isRead: false,
-        createdAt: new Date(Date.now() - 30 * 60 * 1000)//30 minutes ago
+        createdAt: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago
       },
-      // 3. REVISION_REQUESTED ->  Researcher 1 (marked as read)
+      // 3. REVISION_REQUESTED -> Researcher 1 (marked as read)
       {
         userId: researcher1.id,
+        projectId: projectPendingFinal.id,
         type: NotificationType.REVISION_REQUESTED,
         title: 'Revision Requested on Draft',
         message: `Dr. Sarah Connor requested revisions on "${projectPendingFinal.title}": Expand Section 4 with ZGC tail-latency percentiles.`,
-        link: `/projects/${projectPendingFinal.id}`,
         isRead: true,
         createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
       },
-      // 4. PROJECT_PUBLISHED ->  Researcher 1 (marked as read)
+      // 4. PROJECT_PUBLISHED -> Researcher 1 (marked as read)
       {
         userId: researcher1.id,
+        projectId: projectPublished.id,
         type: NotificationType.PROJECT_PUBLISHED,
         title: 'Project Published',
         message: `Your project "${projectPublished.title}" has been approved and published.`,
-        link: `/projects/${projectPublished.id}`,
         isRead: true,
         createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
       },
-      // 5. PROJECT_REJECTED ->  Researcher 1 (unread)
+      // 5. PROJECT_REJECTED -> Researcher 1 (unread)
       {
         userId: researcher1.id,
+        projectId: projectRejected.id,
         type: NotificationType.PROJECT_REJECTED,
         title: 'Project Submission Rejected',
         message: `Your project "${projectRejected.title}" was rejected: Missing signed university ethics & lab safety clearance documentation.`,
-        link: `/projects/${projectRejected.id}`,
         isRead: false,
-        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), //3 days ago
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
       },
     ],
   });
+
   console.log('✅ All tables seeded successfully!');
 }
 

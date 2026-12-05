@@ -17,6 +17,7 @@ model Project {
   // Docs and Messages related to the research
   documents       Document[]
   messages        ProjectMessage[]
+  notifications Notification[]
   chunks          DocumentChunk[]
 
   createdAt       DateTime      @default(now())
