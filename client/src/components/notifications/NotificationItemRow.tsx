@@ -4,6 +4,7 @@ import {
   CircleCheckBig,
   CircleX,
   FileCheck2,
+  FlaskConical,
   FolderKanban,
   RotateCcw,
   type LucideIcon,
@@ -102,7 +103,9 @@ export function NotificationItemRow({
             dir="auto"
             className={cn(
               'line-clamp-1 text-sm leading-snug',
-              !notification.isRead ? 'font-semibold text-foreground' : 'font-medium text-foreground/90'
+              !notification.isRead
+                ? 'font-semibold text-foreground'
+                : 'font-medium text-foreground/90'
             )}
           >
             {notification.title}
@@ -115,6 +118,15 @@ export function NotificationItemRow({
         <p dir="auto" className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
           {notification.message}
         </p>
+
+        {notification.project?.title && (
+          <div className="flex items-center gap-1 pt-0.5 text-[11px] font-medium text-muted-foreground">
+            <FlaskConical className="size-3 shrink-0" />
+            <span dir="auto" className="truncate">
+              {notification.project.title}
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center gap-1 self-center">

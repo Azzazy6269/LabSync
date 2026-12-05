@@ -5,7 +5,8 @@ import { NotificationItemRow } from '@/components/notifications/NotificationItem
 import { ListMessage } from '@/components/shared/ListMessage';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useNotifications } from '@/hooks/useNotifications';
+import { useAuth } from '@/hooks/useAuth';
+import { getNotificationRoute, useNotifications } from '@/hooks/useNotifications';
 import { cn } from '@/lib/utils';
 import type { NotificationItem } from '@/types/notification.types';
 
@@ -16,6 +17,7 @@ export function NotificationsMenu() {
   const [tab, setTab] = useState<FilterTab>('all');
   const containerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const {
     notifications,
@@ -60,12 +62,9 @@ export function NotificationsMenu() {
 
     setOpen(false);
 
-    if (item.link) {
-      if (item.link.startsWith('http://') || item.link.startsWith('https://')) {
-        window.location.assign(item.link);
-      } else {
-        navigate(item.link);
-      }
+    const targetPath = getNotificationRoute(item, user?.role);
+    if (targetPath) {
+      navigate(targetPath);
     }
   };
 

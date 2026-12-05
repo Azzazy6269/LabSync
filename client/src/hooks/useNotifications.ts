@@ -1,16 +1,50 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { notificationsApi } from '../api/notifications.api';
+import { ROUTES } from '../routes/paths';
+import type { UserRole } from '../types/auth.types';
+import type {
+  GetNotificationsParams,
+  NotificationItem,
+} from '../types/notification.types';
 import { useAuth } from './useAuth';
-import type { GetNotificationsParams } from '../types/notification.types';
 
-export const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
+export const notificationKeys = {
+  all: ['notifications'] as const,
+  lists: () => [...notificationKeys.all, 'list'] as const,
+  list: (params: GetNotificationsParams) =>
+    [...notificationKeys.lists(), params] as const,
+};
 
-export const useNotifications = (params: GetNotificationsParams = { page: 1, limit: 15 }) => {
+const buildProjectDetailsPath = (route: string, projectId: string): string =>
+  /:[^/]+/.test(route) ? route.replace(/:[^/]+/, projectId) : `${route}/${projectId}`;
+
+export const getNotificationRoute = (
+  notification: NotificationItem,
+  role?: UserRole | null
+): string | null => {
+  if (!notification.projectId || !role) return null;
+
+  if (role === 'ADMIN') {
+    return buildProjectDetailsPath(ROUTES.ADMIN_RESEARCH_DETAILS, notification.projectId);
+  }
+  if (role === 'SUPERVISOR') {
+    return buildProjectDetailsPath(ROUTES.SUPERVISOR_REVIEW_DETAILS, notification.projectId);
+  }
+  if (role === 'RESEARCHER') {
+    return buildProjectDetailsPath(ROUTES.RESEARCHER_RESEARCH_DETAILS, notification.projectId);
+  }
+
+  return null;
+};
+
+export const useNotifications = (
+  params: GetNotificationsParams = { page: 1, limit: 15 }
+) => {
   const queryClient = useQueryClient();
   const { isAuthenticated } = useAuth();
 
   const notificationsQuery = useQuery({
-    queryKey: [...NOTIFICATIONS_QUERY_KEY, params],
+    queryKey: notificationKeys.list(params),
     queryFn: () => notificationsApi.getNotifications(params),
     enabled: isAuthenticated,
     refetchInterval: 30_000,
@@ -21,14 +55,14 @@ export const useNotifications = (params: GetNotificationsParams = { page: 1, lim
   const markAsReadMutation = useMutation({
     mutationFn: (id: string) => notificationsApi.markAsRead(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: notificationKeys.all });
     },
   });
 
   const markAllAsReadMutation = useMutation({
     mutationFn: () => notificationsApi.markAllAsRead(),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: notificationKeys.all });
     },
   });
 

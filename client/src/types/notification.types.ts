@@ -5,13 +5,19 @@ export type NotificationType =
   | 'REVISION_REQUESTED'
   | 'PROJECT_REJECTED';
 
+export interface NotificationProjectSummary {
+  id: string;
+  title: string;
+}
+
 export interface NotificationItem {
   id: string;
   userId: string;
+  projectId: string | null;
+  project?: NotificationProjectSummary | null;
   type: NotificationType;
   title: string;
   message: string;
-  link: string | null;
   isRead: boolean;
   createdAt: string;
 }
