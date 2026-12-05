@@ -50,9 +50,9 @@ export const AppRouter = () => {
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
 
             <Route element={<RoleGuard allowedRoles={['RESEARCHER']} />}>
-              <Route path={ROUTES.RESEARCHER_PROJECTS} element={<MyProjectsPage />} />
-              <Route path={ROUTES.RESEARCHER_PROJECT_DETAILS} element={<ProjectDetailsPage />} />
-              <Route path={ROUTES.RESEARCHER_SUBMIT_PROJECT} element={<SubmitProposalPage />} />
+              <Route path={ROUTES.RESEARCHER_RESEARCH} element={<MyProjectsPage />} />
+              <Route path={ROUTES.RESEARCHER_RESEARCH_DETAILS} element={<ProjectDetailsPage />} />
+              <Route path={ROUTES.RESEARCHER_SUBMIT_RESEARCH} element={<SubmitProposalPage />} />
               <Route path={ROUTES.RESEARCHER_WORKSPACES} element={<WorkspaceListPage />} />
               <Route path={ROUTES.RESEARCHER_WORKSPACE} element={<WorkspacePage />} />
             </Route>
@@ -60,8 +60,8 @@ export const AppRouter = () => {
             <Route element={<RoleGuard allowedRoles={['SUPERVISOR']} />}>
               <Route path={ROUTES.SUPERVISOR_REVIEWS} element={<SupervisedResearchPage />} />
               <Route path={ROUTES.SUPERVISOR_REVIEW_DETAILS} element={<SupervisedResearchDetailsPage />}/>
-              <Route path={ROUTES.RESEARCHER_WORKSPACES} element={<WorkspaceListPage />} />
-              <Route path={ROUTES.RESEARCHER_WORKSPACE} element={<WorkspacePage />} />
+              <Route path={ROUTES.SUPERVISOR_WORKSPACES} element={<WorkspaceListPage />} />
+              <Route path={ROUTES.SUPERVISOR_WORKSPACE} element={<WorkspacePage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>

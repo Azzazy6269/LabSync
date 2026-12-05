@@ -15,9 +15,9 @@ export const ROUTES = {
   PROFILE: '/profile',
 
   // Role-Specific Examples
-  RESEARCHER_PROJECTS: '/researcher/research',
-  RESEARCHER_PROJECT_DETAILS: '/researcher/research/:projectId',
-  RESEARCHER_SUBMIT_PROJECT: '/researcher/submit-research',
+  RESEARCHER_RESEARCH: '/researcher/research',
+  RESEARCHER_RESEARCH_DETAILS: '/researcher/research/:projectId',
+  RESEARCHER_SUBMIT_RESEARCH: '/researcher/submit-research',
   RESEARCHER_WORKSPACES: '/researcher/workspaces',
   RESEARCHER_WORKSPACE: '/researcher/workspaces/:projectId',
   SUPERVISOR_REVIEWS: '/supervisor/reviews',
@@ -31,7 +31,7 @@ export const ROUTES = {
 } as const;
 
 export const getResearcherProjectPath = (projectId: string) =>
-  `${ROUTES.RESEARCHER_PROJECTS}/${projectId}`;
+  `${ROUTES.RESEARCHER_RESEARCH}/${projectId}`;
 
 export const getSupervisorResearchPath = (projectId: string) =>
   `${ROUTES.SUPERVISOR_REVIEWS}/${projectId}`;

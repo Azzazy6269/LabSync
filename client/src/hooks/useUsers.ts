@@ -55,7 +55,6 @@ export const useUpdateUser = () => {
       queryClient.setQueryData(userKeys.detail(id), res.data.user);
       queryClient.invalidateQueries({ queryKey: userKeys.lists() });
 
-      // لو الـ Admin عدّل بياناته الشخصية، نحدّث كاش البروفايل أيضاً
       const currentProfile = queryClient.getQueryData<UserItem>(authKeys.profile());
       if (currentProfile?.id === id) {
         queryClient.setQueryData(authKeys.profile(), res.data.user);
