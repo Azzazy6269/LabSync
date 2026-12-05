@@ -10,6 +10,7 @@ import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
 import { SignInPage } from '../pages/auth/SignInPage';
 import { SignUpPage } from '../pages/auth/SignUpPage';
 import { VerifyOtpPage } from '../pages/auth/VerifyOtpPage';
+import { DashboardPage } from '../pages/dashboard/DashboardPage';
 import { ProfilePage } from '../pages/profile/ProfilePage';
 import { MyProjectsPage } from '../pages/researcher/MyResearchPage';
 import { ProjectDetailsPage } from '../pages/researcher/ResearchDetailsPage';
@@ -45,7 +46,7 @@ export const AppRouter = () => {
 
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
-            <Route path={ROUTES.DASHBOARD} element={<div>Dashboard Page</div>} />
+            <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
 
             <Route element={<RoleGuard allowedRoles={['RESEARCHER']} />}>
@@ -58,12 +59,9 @@ export const AppRouter = () => {
 
             <Route element={<RoleGuard allowedRoles={['SUPERVISOR']} />}>
               <Route path={ROUTES.SUPERVISOR_REVIEWS} element={<SupervisedResearchPage />} />
-              <Route
-                path={ROUTES.SUPERVISOR_REVIEW_DETAILS}
-                element={<SupervisedResearchDetailsPage />}
-              />
-              <Route path={ROUTES.SUPERVISOR_WORKSPACES} element={<WorkspaceListPage />} />
-              <Route path={ROUTES.SUPERVISOR_WORKSPACE} element={<WorkspacePage />} />
+              <Route path={ROUTES.SUPERVISOR_REVIEW_DETAILS} element={<SupervisedResearchDetailsPage />}/>
+              <Route path={ROUTES.RESEARCHER_WORKSPACES} element={<WorkspaceListPage />} />
+              <Route path={ROUTES.RESEARCHER_WORKSPACE} element={<WorkspacePage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
