@@ -3,22 +3,24 @@ const APIError = require('../../utils/APIError');
 
 /**
  * Creates a notification safely without throwing unhandled exceptions to callers.
- * Supports optional Prisma client/transaction.
+ * Supports optional Prisma transaction client.
  */
-const createNotification = async ({ userId, type, title, message, link }, client = null) => {
+const createNotification = async ({ userId, projectId = null, type, title, message }, client = null) => {
     try {
         if (!userId) {
             console.warn('⚠️ Cannot create notification: userId is required');
             return null;
         }
 
-        const notification = await prisma.notification.create({
+        const db = client || prisma;
+
+        const notification = await db.notification.create({
             data: {
                 userId,
+                projectId,
                 type,
                 title,
-                message,
-                link: link || null
+                message
             }
         });
 
@@ -52,6 +54,14 @@ const getUserNotifications = async (userId, query = {}) => {
         prisma.notification.count({ where }),
         prisma.notification.findMany({
             where,
+            include: {
+                project: {
+                    select: {
+                        id: true,
+                        title: true
+                    }
+                }
+            },
             orderBy: { createdAt: 'desc' },
             skip: (page - 1) * limit,
             take: limit

@@ -310,7 +310,7 @@ const adminAssignSupervisor = async (id, supervisorId) => {
         type: 'PROJECT_ASSIGNED',
         title: 'New Research Supervision Assigned',
         message: `You have been assigned as the supervisor for project: "${project.title}".`,
-        link: `/projects/${project.id}`
+        projectId: project.id
     });
 
     return {
@@ -434,7 +434,7 @@ const submitFinalPaper = async (currentUser, id, body, file) => {
             type: 'FINAL_PAPER_SUBMITTED',
             title: 'Final Paper Submitted for Review',
             message: `The researcher has submitted the final paper for "${project.title}" and is awaiting your approval.`,
-            link: `/projects/${project.id}`
+            projectId: project.id,
         });
     }
 
@@ -511,7 +511,7 @@ const finalApproval = async (currentUser, id, body) => {
         type: 'PROJECT_PUBLISHED',
         title: 'Research Project Approved & Published',
         message: `Your research project "${project.title}" has been approved by your supervisor and published to the Lab Knowledge Base.`,
-        link: `/projects/${project.id}`
+        projectId: project.id,
     });
 
     return {
@@ -553,7 +553,7 @@ const adminReject = async (id, rejectionReason) => {
         type: 'PROJECT_REJECTED',
         title: 'Research Proposal Rejected',
         message: `Your research proposal "${project.title}" was rejected by the admin. Reason: ${rejectionReason}`,
-        link: `/projects/${project.id}`
+        projectId: project.id,
     });
 
     return {
@@ -608,7 +608,7 @@ const requestChanges = async (currentUser, id, feedback) => {
         type: 'REVISION_REQUESTED',
         title: 'Revisions Requested on Final Paper',
         message: `Your supervisor requested changes on "${project.title}": ${feedback}`,
-        link: `/projects/${project.id}/workspace`
+        projectId: project.id,
     });
 
     return {

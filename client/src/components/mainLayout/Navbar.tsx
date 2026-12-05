@@ -1,5 +1,6 @@
 import { Menu } from 'lucide-react';
 import { ThemeToggle } from '@/components/auth/layout/ThemeToggle';
+import { NotificationsMenu } from '@/components/notifications/NotificationsMenu';
 import { Button } from '@/components/ui/button';
 import type { User } from '@/types/auth.types';
 import { PageTitle } from './PageTitle';
@@ -29,6 +30,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
       </div>
 
       <div className="flex items-center gap-1">
+        <NotificationsMenu />
         <ThemeToggle />
         <UserMenu user={user} />
       </div>
