@@ -10,7 +10,7 @@ import { WorkspaceStatusBadge } from '@/components/workspace/WorkspaceStatusBadg
 import { useAuth } from '@/hooks/useAuth';
 import { useWorkspaceOverview } from '@/hooks/useWorkspace';
 import { useWorkspaceSocket } from '@/hooks/useWorkspaceSocket';
-import { getResearcherProjectPath, getSupervisorResearchPath } from '@/routes/paths';
+import { getResearcherWorkspacePath, getSupervisorResearchPath } from '@/routes/paths';
 import type { WorkspaceParticipant } from '@/types/workspace.types';
 import { getInitials } from '@/utils/auth.utils';
 import { getResearchErrorMessage } from '@/utils/projects.utils';
@@ -95,7 +95,7 @@ export function WorkspacePage() {
   const { project, researcher, supervisor, latestFinalPaper } = overview;
   const detailsPath = isSupervisor
     ? getSupervisorResearchPath(project.id)
-    : getResearcherProjectPath(project.id);
+    : getResearcherWorkspacePath(project.id);
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">

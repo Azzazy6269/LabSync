@@ -13,7 +13,7 @@ import { PROJECTS_PAGE_SIZE_OPTIONS } from '@/constants/projects.constants';
 import { useProjectFilters } from '@/hooks/useProjectFilters';
 import { projectKeys, useProjects } from '@/hooks/useProjects';
 import { useProjectStatusCounts } from '@/hooks/useProjectStatusCounts';
-import { getResearcherProjectPath, ROUTES } from '@/routes/paths';
+import { getResearcherResearchPath, ROUTES } from '@/routes/paths';
 import { getResearchErrorMessage } from '@/utils/projects.utils';
 
 /** Researcher only. The API returns only the research this user submitted. */
@@ -77,7 +77,7 @@ export function MyProjectsPage() {
                 Clear filters
               </Button>
             ) : (
-              <Link to={ROUTES.RESEARCHER_SUBMIT_PROJECT} className={buttonVariants({ size: 'sm' })}>
+              <Link to={ROUTES.RESEARCHER_SUBMIT_RESEARCH} className={buttonVariants({ size: 'sm' })}>
                 <FilePlus />
                 Submit research
               </Link>
@@ -91,7 +91,7 @@ export function MyProjectsPage() {
       <ProjectsTable
         projects={projects}
         person="supervisor"
-        getDetailsPath={getResearcherProjectPath}
+        getDetailsPath={getResearcherResearchPath}
         isRefreshing={projectsQuery.isPlaceholderData}
       />
     );
@@ -116,7 +116,7 @@ export function MyProjectsPage() {
             {projectsQuery.isFetching ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
             Refresh
           </Button>
-          <Link to={ROUTES.RESEARCHER_SUBMIT_PROJECT} className={buttonVariants({ size: 'sm' })}>
+          <Link to={ROUTES.RESEARCHER_SUBMIT_RESEARCH} className={buttonVariants({ size: 'sm' })}>
             <FilePlus />
             Submit research
           </Link>

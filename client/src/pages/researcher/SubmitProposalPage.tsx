@@ -23,7 +23,7 @@ export function SubmitProposalPage() {
     <div className="mx-auto w-full max-w-2xl space-y-6">
       <div className="space-y-4">
         <Link
-          to={ROUTES.RESEARCHER_PROJECTS}
+          to={ROUTES.RESEARCHER_RESEARCH}
           className={buttonVariants({ variant: 'ghost', size: 'sm', className: '-ml-2' })}
         >
           <ArrowLeft />

@@ -51,7 +51,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: 'projects',
         label: 'My research',
-        to: ROUTES.RESEARCHER_PROJECTS,
+        to: ROUTES.RESEARCHER_RESEARCH,
         icon: FlaskConical,
         roles: ['RESEARCHER'],
       },
@@ -65,7 +65,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: 'submit-project',
         label: 'Submit research',
-        to: ROUTES.RESEARCHER_SUBMIT_PROJECT,
+        to: ROUTES.RESEARCHER_SUBMIT_RESEARCH,
         icon: FilePlus,
         roles: ['RESEARCHER'],
       },

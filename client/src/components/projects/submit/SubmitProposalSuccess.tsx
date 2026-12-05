@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CircleCheck } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { getResearcherProjectPath } from '@/routes/paths';
+import { getResearcherResearchPath } from '@/routes/paths';
 import type { SubmitProposalData } from '@/types/projects.types';
 import { ProjectStatusBadge } from '../ProjectStatusBadge';
 
@@ -46,7 +46,7 @@ export function SubmitProposalSuccess({ project, onSubmitAnother }: SubmitPropos
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link
-          to={getResearcherProjectPath(project.id)}
+          to={getResearcherResearchPath(project.id)}
           className={buttonVariants({ className: 'flex-1' })}
         >
           View research
