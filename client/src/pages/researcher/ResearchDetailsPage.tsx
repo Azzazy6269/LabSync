@@ -40,7 +40,7 @@ export function ProjectDetailsPage() {
             action={
               <div className="flex gap-2">
                 <Link
-                  to={ROUTES.RESEARCHER_PROJECTS}
+                  to={ROUTES.RESEARCHER_RESEARCH}
                   className={buttonVariants({ variant: 'outline', size: 'sm' })}
                 >
                   Back to my research
@@ -65,7 +65,7 @@ export function ProjectDetailsPage() {
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <ProjectDetailsHeader
         project={project}
-        backTo={ROUTES.RESEARCHER_PROJECTS}
+        backTo={ROUTES.RESEARCHER_RESEARCH}
         backLabel="Back to my research"
         isRefreshing={projectQuery.isFetching}
         onRefresh={() => void projectQuery.refetch()}

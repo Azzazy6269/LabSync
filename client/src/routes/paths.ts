@@ -30,7 +30,7 @@ export const ROUTES = {
   ADMIN_RESEARCH_DETAILS: '/admin/research/:projectId',
 } as const;
 
-export const getResearcherProjectPath = (projectId: string) =>
+export const getResearcherResearchPath = (projectId: string) =>
   `${ROUTES.RESEARCHER_RESEARCH}/${projectId}`;
 
 export const getSupervisorResearchPath = (projectId: string) =>

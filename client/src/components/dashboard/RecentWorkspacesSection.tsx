@@ -15,6 +15,7 @@ const RECENT_WORKSPACES_LIMIT = 5;
 
 export function RecentWorkspacesSection() {
   const { user } = useAuth();
+  const isSupervisor = user?.role === 'SUPERVISOR';
 
   const inProgressQuery = useProjects({
     status: 'IN_PROGRESS',
@@ -65,19 +66,27 @@ export function RecentWorkspacesSection() {
         <ListMessage
           icon={MessagesSquare}
           title="No open workspaces"
-          description="A workspace opens once you acknowledge a research assignment."
+          description={
+            isSupervisor
+              ? 'A workspace opens once you acknowledge a research assignment.'
+              : 'A workspace opens once your supervisor acknowledges your research.'
+          }
         />
       );
     }
 
-    return <RecentWorkspacesTable projects={workspaces} role={user?.role ?? 'SUPERVISOR'} />;
+    return <RecentWorkspacesTable projects={workspaces} role={user?.role ?? 'RESEARCHER'} />;
   };
 
   return (
     <DashboardSection
       title="Active workspaces"
-      description="Open discussions and paper reviews with your researchers."
-      viewAllTo={ROUTES.SUPERVISOR_WORKSPACES}
+      description={
+        isSupervisor
+          ? 'Open discussions and paper reviews with your researchers.'
+          : 'Open discussions and paper reviews with your supervisor.'
+      }
+      viewAllTo={isSupervisor?ROUTES.SUPERVISOR_WORKSPACES:ROUTES.RESEARCHER_WORKSPACES}
       viewAllLabel="All workspaces"
     >
       {renderContent()}

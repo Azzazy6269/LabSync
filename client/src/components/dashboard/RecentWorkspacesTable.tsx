@@ -86,7 +86,18 @@ function RecentWorkspacesTableHead() {
   );
 }
 
-function WorkspaceIdentity({ project, path }: { project: ProjectListItem; path: string }) {
+function WorkspaceIdentity({
+  project,
+  path,
+  role,
+}: {
+  project: ProjectListItem;
+  path: string;
+  role: UserRole;
+}) {
+  const isSupervisor = role === 'SUPERVISOR';
+  const otherPerson = isSupervisor ? project.author : project.supervisor;
+
   return (
     <Link
       to={path}
@@ -96,7 +107,7 @@ function WorkspaceIdentity({ project, path }: { project: ProjectListItem; path: 
         {project.title}
       </span>
       <span className="block truncate text-xs text-muted-foreground">
-        {project.author?.fullName ?? 'Unknown researcher'}
+        {otherPerson?.fullName ?? (isSupervisor ? 'Unknown researcher' : 'Not assigned yet')}
       </span>
     </Link>
   );
@@ -121,7 +132,7 @@ function WorkspaceRow({ project, role }: { project: ProjectListItem; role: UserR
   return (
     <TableRow onClick={handleClick} className="cursor-pointer">
       <TableCell className="max-w-56 px-4 py-3.5">
-        <WorkspaceIdentity project={project} path={path} />
+        <WorkspaceIdentity project={project} path={path} role={role} />
       </TableCell>
       <TableCell className="px-4 py-3.5">
         <WorkspaceStatusBadge status={project.status} />
@@ -143,7 +154,7 @@ function WorkspaceCard({ project, role }: { project: ProjectListItem; role: User
       className="flex cursor-pointer items-center justify-between gap-3 border-b p-4 last:border-b-0"
     >
       <div className="min-w-0 space-y-2">
-        <WorkspaceIdentity project={project} path={path} />
+        <WorkspaceIdentity project={project} path={path} role={role} />
         <WorkspaceStatusBadge status={project.status} />
       </div>
       <OpenButton project={project} path={path} />
